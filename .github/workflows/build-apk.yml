@@ -60,7 +60,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v1.0.${GITHUB_RUN_NUMBER}"
+          TAG="v1.1.${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" ApexGP-Formula1-Sim.apk \
-            --title "APEX GP — Formula 1 Yarış Simülasyonu APK ($TAG)" \
-            --notes "Fotogerçekçi Three.js PBR Formula 1 Yarış Simülasyonu — İmzalı, Tam Ekran Yatay (Landscape) ve %100 Çevrimdışı (Offline) Çalışan Android APK."
+            --title "APEX GP — Formula 1 Yarış Simülasyonu v1.1 APK ($TAG)" \
+            --notes "APEX GP v1.1 Güncellemesi: Geliştirilmiş 2026 F1 Şasi & Jant Görselleri, Sağ Alt Gerçekçi Devir/Hız Göstergesi (Vites Geçiş Tepkili), Kısa Oranlı 8 İleri Şanzıman & Turbo/Vites Sesleri, Bağışlayıcı Viraj Fiziği ve Sıfır Titremeli Panoramik Kokpit Kamerası. İmzalı ve %100 Çevrimdışı (Offline) Android APK."

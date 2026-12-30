@@ -205,22 +205,22 @@
       color: #34d399;
     }
 
-    /* Center Digital F1 Telemetry Pod */
+    /* Compact Top-Center F1 Shift-Light & Track Status Strip */
     .hud-center {
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 215px;
-      padding: 6px 16px 8px;
+      min-width: 190px;
+      padding: 5px 12px 6px;
     }
 
     .rpm-bar-track {
       width: 100%;
-      height: 7px;
+      height: 6px;
       display: grid;
       grid-template-columns: repeat(15, 1fr);
       gap: 2px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .rpm-led {
       background: rgba(255, 255, 255, 0.1);
@@ -240,50 +240,27 @@
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.95);
     }
 
-    .speed-gear-row {
+    .top-telemetry-sub {
       display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       width: 100%;
     }
-    .gear-box {
+    .ers-pill {
       font-family: var(--font-num);
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--accent-amber);
-      min-width: 26px;
-      text-align: center;
-    }
-    .speed-box {
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
-    }
-    #hud-speed {
-      font-family: var(--font-num);
-      font-size: 30px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      min-width: 62px;
-      text-align: right;
-    }
-    .speed-unit {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: #34d399;
     }
     .drs-ers-tag {
       font-family: var(--font-num);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      padding: 2px 5px;
+      padding: 1.5px 6px;
       border-radius: 3px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
       letter-spacing: 0.06em;
     }
@@ -291,6 +268,130 @@
       background: rgba(56, 189, 248, 0.2);
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    /* Realistic Bottom-Right Motorsport Tachometer & Speedometer Pod */
+    #speedo-pod {
+      position: relative;
+      width: clamp(128px, 16.5vw, 174px);
+      height: clamp(128px, 16.5vw, 174px);
+      flex-shrink: 0;
+      pointer-events: none;
+      user-select: none;
+      margin-right: 2px;
+      transform: translateZ(0) scale(1);
+      transition: transform 0.07s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #speedo-pod.shift-up-pop {
+      transform: translateZ(0) scale(1.055) translateY(-2px);
+    }
+    #speedo-pod.shift-down-pop {
+      transform: translateZ(0) scale(0.97) translateY(1px);
+    }
+    #speedo-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+    }
+    .speedo-hub-overlay {
+      position: absolute;
+      top: 47.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .gear-row-inline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    #hud-gear {
+      font-family: var(--font-num);
+      font-size: clamp(23px, 3.1vw, 33px);
+      font-weight: 800;
+      line-height: 1;
+      color: #fbbf24;
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.48);
+      transition: transform 0.07s ease, color 0.07s ease, text-shadow 0.07s ease;
+    }
+    #speedo-pod.shift-up-pop #hud-gear {
+      color: #38bdf8;
+      transform: scale(1.24);
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.95);
+    }
+    #speedo-pod.shift-down-pop #hud-gear {
+      color: #fb7185;
+      transform: scale(1.16);
+      text-shadow: 0 0 16px rgba(251, 113, 133, 0.9);
+    }
+    #hud-shift-arrow {
+      font-size: clamp(9px, 1.1vw, 12px);
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.08s ease, transform 0.08s ease;
+    }
+    #hud-shift-arrow.up {
+      opacity: 1;
+      color: #38bdf8;
+      transform: translateY(-1px);
+    }
+    #hud-shift-arrow.down {
+      opacity: 1;
+      color: #fb7185;
+      transform: translateY(1px);
+    }
+    .speedo-bottom-readout {
+      position: absolute;
+      bottom: 8.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      pointer-events: none;
+      min-width: 74px;
+    }
+    .speed-digits-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 3px;
+    }
+    #hud-speed {
+      font-family: var(--font-num);
+      font-size: clamp(19px, 2.5vw, 27px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    .speed-unit {
+      font-family: var(--font-ui);
+      font-size: clamp(7.5px, 0.9vw, 9.5px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+    #hud-rpm-text {
+      margin-top: 2px;
+      font-family: var(--font-num);
+      font-size: clamp(7.5px, 0.88vw, 9.5px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: rgba(226, 232, 240, 0.68);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Right Quick Actions */
@@ -817,12 +918,8 @@
 
       <div class="hud-card hud-center">
         <div class="rpm-bar-track" id="rpm-leds"></div>
-        <div class="speed-gear-row">
-          <div class="gear-box" id="hud-gear">N</div>
-          <div class="speed-box">
-            <span id="hud-speed">0</span>
-            <span class="speed-unit">KM/S</span>
-          </div>
+        <div class="top-telemetry-sub">
+          <span class="ers-pill" id="hud-ers-pill">ERS HİBRİT</span>
           <div class="drs-ers-tag" id="hud-weather-tag">KURU</div>
         </div>
       </div>
@@ -851,6 +948,22 @@
       </div>
 
       <div class="pedal-cluster">
+        <div id="speedo-pod" aria-label="Hız ve Devir Göstergesi">
+          <canvas id="speedo-canvas" width="360" height="360"></canvas>
+          <div class="speedo-hub-overlay">
+            <div class="gear-row-inline">
+              <span id="hud-gear">N</span>
+              <span id="hud-shift-arrow">▲</span>
+            </div>
+          </div>
+          <div class="speedo-bottom-readout">
+            <div class="speed-digits-row">
+              <span id="hud-speed">0</span>
+              <span class="speed-unit">KM/S</span>
+            </div>
+            <span id="hud-rpm-text">4500 RPM</span>
+          </div>
+        </div>
         <div class="ctrl-btn btn-brake" id="btn-brake" aria-label="Fren">
           <div class="pedal-bars"></div>
           <span class="pedal-label">FREN</span>
@@ -1128,101 +1241,144 @@
       flakeCtx.putImageData(flakeImg, 0, 0);
       const flakeNormal = heightCanvasToNormalTexture(flakeH, 0.45, 28, 28);
 
-      // 3. F1 Car Livery & Panel Seam Maps (supports multiple team liveries!)
-      function createLiveryTextures(primaryHex, accentHex, secondaryHex, carNumber, sponsorMain) {
-        const c = makeCanvas(1024, 1024);
+      // 3. F1 Car Livery & Panel Seam Maps (High-contrast Metallic Clearcoat + Carbon Aero Skirts)
+      function createLiveryTextures(primaryHex, accentHex, secondaryHex, carNumber, sponsorMain, hiRes = false) {
+        const S = hiRes ? 2048 : 1024;
+        const sc = S / 1024;
+        const c = makeCanvas(S, S);
         const ctx = c.getContext('2d');
+        ctx.save();
+        ctx.scale(sc, sc);
+
+        // Deep automotive metallic base with subtle center-spine highlight gradient
         ctx.fillStyle = primaryHex;
         ctx.fillRect(0, 0, 1024, 1024);
+        const sheen = ctx.createLinearGradient(160, 0, 864, 0);
+        sheen.addColorStop(0.0, 'rgba(0, 0, 0, 0.34)');
+        sheen.addColorStop(0.24, 'rgba(255, 255, 255, 0.08)');
+        sheen.addColorStop(0.50, 'rgba(255, 255, 255, 0.16)');
+        sheen.addColorStop(0.76, 'rgba(255, 255, 255, 0.08)');
+        sheen.addColorStop(1.0, 'rgba(0, 0, 0, 0.34)');
+        ctx.fillStyle = sheen;
+        ctx.fillRect(0, 0, 1024, 1024);
 
-        // Sweeping aerodynamic accent stripes along flanks
+        // Exposed raw carbon-fiber lower flanks & keel skirt (modern 2026 F1 weight-saving carbon aesthetic)
         ctx.fillStyle = secondaryHex;
-        ctx.fillRect(0, 0, 150, 1024);
-        ctx.fillRect(874, 0, 150, 1024);
+        ctx.fillRect(0, 0, 182, 1024);
+        ctx.fillRect(842, 0, 182, 1024);
 
+        // Diagonal dynamic aero slash across sidepods & engine cover
         ctx.fillStyle = accentHex;
-        ctx.fillRect(148, 0, 22, 1024);
-        ctx.fillRect(854, 0, 22, 1024);
-        // Center racing pinstripe along nose spine
-        ctx.fillRect(496, 40, 10, 520);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(510, 40, 5, 520);
+        ctx.beginPath();
+        ctx.moveTo(180, 960); ctx.lineTo(295, 430); ctx.lineTo(324, 430); ctx.lineTo(212, 960); ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(844, 960); ctx.lineTo(729, 430); ctx.lineTo(700, 430); ctx.lineTo(812, 960); ctx.closePath();
+        ctx.fill();
 
-        // Panel seam lines & inspection hatches
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.58)';
-        ctx.lineWidth = 2.2;
-        for (let y = 110; y <= 920; y += 135) {
+        // Crisp double accent & white pin-stripes framing the carbon lower skirt
+        ctx.fillStyle = accentHex;
+        ctx.fillRect(176, 0, 18, 1024);
+        ctx.fillRect(830, 0, 18, 1024);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(198, 0, 6, 1024);
+        ctx.fillRect(820, 0, 6, 1024);
+
+        // Twin racing stripes along nose cone & monocoque top deck
+        ctx.fillStyle = accentHex;
+        ctx.fillRect(492, 24, 14, 535);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(510, 24, 7, 535);
+        ctx.fillStyle = secondaryHex;
+        ctx.fillRect(520, 24, 6, 535);
+
+        // Nose tip carbon cap
+        ctx.fillStyle = secondaryHex;
+        ctx.fillRect(360, 0, 304, 44);
+        ctx.fillStyle = accentHex;
+        ctx.fillRect(360, 44, 304, 8);
+
+        // Panel seam lines & quick-release bodywork hatches
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.62)';
+        ctx.lineWidth = 2.0;
+        for (let y = 115; y <= 925; y += 135) {
           ctx.beginPath();
           ctx.moveTo(90, y);
           ctx.lineTo(934, y);
           ctx.stroke();
         }
-        // Longitudinal panel cutlines
         ctx.beginPath();
-        ctx.moveTo(310, 80); ctx.lineTo(310, 950);
-        ctx.moveTo(714, 80); ctx.lineTo(714, 950);
+        ctx.moveTo(318, 70); ctx.lineTo(318, 955);
+        ctx.moveTo(706, 70); ctx.lineTo(706, 955);
         ctx.stroke();
 
-        // Fastener rivets along panel seams
-        ctx.fillStyle = 'rgba(20, 22, 26, 0.72)';
-        for (let y = 110; y <= 920; y += 135) {
-          for (let x = 180; x <= 844; x += 64) {
-            ctx.beginPath();
-            ctx.arc(x, y + 6, 2.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(x, y - 6, 2.5, 0, Math.PI * 2);
-            ctx.fill();
+        // Titanium Dzus fasteners along bodywork seams
+        ctx.fillStyle = 'rgba(220, 226, 236, 0.45)';
+        for (let y = 115; y <= 925; y += 135) {
+          for (let x = 215; x <= 810; x += 66) {
+            ctx.beginPath(); ctx.arc(x, y + 6, 2.2, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x, y - 6, 2.2, 0, Math.PI * 2); ctx.fill();
           }
         }
 
-        // Cooling gill louvers on engine cover shoulders
-        ctx.fillStyle = 'rgba(8, 9, 12, 0.82)';
-        for (let i = 0; i < 9; i++) {
-          const ly = 560 + i * 18;
-          ctx.fillRect(225, ly, 62, 6);
-          ctx.fillRect(737, ly, 62, 6);
+        // Sculpted heat-extraction cooling gill louvers on engine cover shoulders
+        ctx.fillStyle = 'rgba(6, 7, 10, 0.88)';
+        for (let i = 0; i < 11; i++) {
+          const ly = 545 + i * 16;
+          const w = 68 - i * 2.2;
+          ctx.fillRect(226, ly, w, 6.5);
+          ctx.fillRect(798 - w, ly, w, 6.5);
         }
 
-        // NACA air ducts on nose
+        // NACA driver-cooling ducts on nose cone
         ctx.beginPath();
-        ctx.moveTo(455, 220); ctx.lineTo(442, 262); ctx.lineTo(468, 262); ctx.closePath();
+        ctx.moveTo(452, 218); ctx.lineTo(438, 264); ctx.lineTo(466, 264); ctx.closePath();
         ctx.fill();
         ctx.beginPath();
-        ctx.moveTo(569, 220); ctx.lineTo(556, 262); ctx.lineTo(582, 262); ctx.closePath();
+        ctx.moveTo(572, 218); ctx.lineTo(558, 264); ctx.lineTo(586, 264); ctx.closePath();
         ctx.fill();
 
-        // Crisp Motorsport Sponsor Decals & Race Number
-        ctx.save();
+        // Crisp Motorsport Sponsor Decals & Race Number Roundel
+        ctx.fillStyle = 'rgba(10, 12, 16, 0.55)';
+        ctx.beginPath();
+        ctx.arc(512, 176, 44, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 56px system-ui, Arial, sans-serif';
+        ctx.font = '900 54px system-ui, Arial, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(carNumber, 512, 195);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(carNumber, 512, 179);
 
-        ctx.font = '800 30px system-ui, Arial, sans-serif';
-        ctx.fillText(sponsorMain, 512, 345);
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '900 32px system-ui, Arial, sans-serif';
+        ctx.fillText(sponsorMain, 512, 336);
 
-        ctx.font = '700 20px system-ui, Arial, sans-serif';
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
-        ctx.fillText('VORTEX', 512, 118);
-        ctx.fillText('CHRONO TECH', 512, 440);
+        ctx.font = '800 19px system-ui, Arial, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.fillText('P ZERO', 512, 102);
+        ctx.fillText('VORTEX HYBRID', 512, 424);
 
-        // Sidepod & engine cover decals (rotated along body flow)
+        // Large bold sidepod & engine-cover sponsor typography
         ctx.save();
-        ctx.translate(232, 430);
+        ctx.translate(256, 455);
         ctx.rotate(-Math.PI / 2);
-        ctx.font = '900 36px system-ui, Arial, sans-serif';
+        ctx.font = '900 42px system-ui, Arial, sans-serif';
         ctx.fillStyle = '#ffffff';
         ctx.fillText(sponsorMain, 0, 0);
         ctx.restore();
 
         ctx.save();
-        ctx.translate(792, 430);
+        ctx.translate(768, 455);
         ctx.rotate(Math.PI / 2);
-        ctx.font = '900 36px system-ui, Arial, sans-serif';
+        ctx.font = '900 42px system-ui, Arial, sans-serif';
         ctx.fillStyle = '#ffffff';
         ctx.fillText(sponsorMain, 0, 0);
         ctx.restore();
+
         ctx.restore();
 
         const tex = new THREE.CanvasTexture(c);
@@ -1634,6 +1790,34 @@
         createSponsorBanner('#18181b', '#fafafa', '#e11d2a', 'TURBO TECH')
       ];
 
+      // FIA 150m / 100m / 50m Trackside Braking Distance Marker Boards
+      function createBrakingMarkerMap(metersText, stripeColor) {
+        const mc = makeCanvas(256, 160);
+        const mCtx = mc.getContext('2d');
+        mCtx.fillStyle = '#101318';
+        mCtx.fillRect(0, 0, 256, 160);
+        mCtx.fillStyle = stripeColor;
+        mCtx.fillRect(0, 0, 256, 18);
+        mCtx.fillRect(0, 142, 256, 18);
+        mCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+        mCtx.lineWidth = 6;
+        mCtx.strokeRect(6, 6, 244, 148);
+        mCtx.fillStyle = '#ffffff';
+        mCtx.font = '900 84px system-ui, Arial, sans-serif';
+        mCtx.textAlign = 'center';
+        mCtx.textBaseline = 'middle';
+        mCtx.fillText(metersText, 128, 84);
+        const t = new THREE.CanvasTexture(mc);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxAniso;
+        return t;
+      }
+      const brakingBoardMaps = [
+        createBrakingMarkerMap('150', '#22c55e'),
+        createBrakingMarkerMap('100', '#f59e0b'),
+        createBrakingMarkerMap('50',  '#e11d2a')
+      ];
+
       // 12. Soft Contact Shadow Blob & Soft Particle Sprite
       const shC = makeCanvas(256, 512);
       const shCtx = shC.getContext('2d');
@@ -1704,6 +1888,7 @@
         gravelRough,
         armcoMap,
         sponsorMaps,
+        brakingBoardMaps,
         contactShadowMap,
         softParticleMap,
         crowdMap
@@ -1914,13 +2099,17 @@
     }
 
     // =========================================================================
-    // 4. HIGH-POLY PROCEDURAL FORMULA 1 CAR BUILDER
-    //    (Lofted Subdivision-Smooth BufferGeometries, LatheGeometry, ExtrudeGeometry)
+    // 4. HIGH-POLY PROCEDURAL FORMULA 1 CAR BUILDER (2026 SPEC SCULPTURE)
+    //    (Carved Open Cockpit, Chined Nose, Downwash Sidepods, Wheel-Wake Brows,
+    //     10-Spoke Twin-Y Rims, Butterfly Steering Wheel & High-Clearance Halo)
     // =========================================================================
-    // Builds a smooth lofted 3D surface from cross-section profiles along Z (+Z = forward, +Y = up)
-    // Profile params: { z, wBot, wMid, wTop, yBot, yMid, yTop, crown }
-    function buildLoftedSurface(rawProfiles, uSubdiv = 48, zSubdiv = 76) {
-      // Interpolate profile parameters smoothly with Catmull-Rom curves along Z!
+    function smoothBand(edge0, edge1, x) {
+      const t = THREE.MathUtils.clamp((x - edge0) / (edge1 - edge0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    // Builds a smooth lofted 3D monocoque with razor-chined nose & carved open cockpit tub (+Z = forward, +Y = up)
+    function buildLoftedSurface(rawProfiles, uSubdiv = 56, zSubdiv = 92) {
       const makeCurve = (getter) => new THREE.CatmullRomCurve3(
         rawProfiles.map((p, idx) => new THREE.Vector3(p.z, getter(p), idx * 0.001)),
         false,
@@ -1935,7 +2124,7 @@
       const cYBot = makeCurve(p => p.yBot);
       const cYMid = makeCurve(p => p.yMid);
       const cYTop = makeCurve(p => p.yTop);
-      const cCrown = makeCurve(p => p.crown ?? 0.06);
+      const cCrown = makeCurve(p => p.crown ?? 0.04);
 
       const positions = [];
       const uvs = [];
@@ -1952,30 +2141,46 @@
         const yTop = cYTop.getPoint(tz).y;
         const crown = cCrown.getPoint(tz).y;
 
+        // Sharper lateral chine exponent on the front nose (z > 0.35) for modern flat-deck F1 nose aesthetics
+        const noseBlend = smoothBand(0.25, 1.35, z);
+        const latExp = THREE.MathUtils.lerp(0.84, 0.64, noseBlend);
+
+        // Open Cockpit Tub longitudinal mask (z from -0.32 to +0.36)
+        const tubZ = smoothBand(-0.33, -0.21, z) * (1.0 - smoothBand(0.24, 0.37, z));
+        // FIA Headrest Collar longitudinal mask (z from -0.34 to +0.16)
+        const collarZ = smoothBand(-0.35, -0.23, z) * (1.0 - smoothBand(0.06, 0.22, z));
+
         for (let iu = 0; iu <= uSubdiv; iu++) {
-          // theta goes from -PI (bottom center) -> -PI/2 (left flank) -> 0 (top spine) -> +PI/2 (right flank) -> +PI (bottom center)
           const u = iu / uSubdiv;
           const theta = (u - 0.5) * Math.PI * 2;
           const s = Math.sin(theta); // -1 left, 0 center, +1 right
           const c = Math.cos(theta); // +1 top, 0 mid-flank, -1 bottom
+          const absS = Math.abs(s);
 
           let halfW, y;
           if (c >= 0) {
-            // Upper aerodynamic deck (mid-flank to top spine)
-            const t = Math.pow(c, 0.78);
+            const t = Math.pow(c, 0.74);
             halfW = THREE.MathUtils.lerp(wMid, wTop, t);
-            const arch = Math.pow(Math.max(0, 1 - s * s), 1.45) * crown;
-            y = THREE.MathUtils.lerp(yMid, yTop, Math.pow(c, 0.88)) + arch * c;
+            const arch = Math.pow(Math.max(0, 1 - s * s), 1.55) * crown;
+            y = THREE.MathUtils.lerp(yMid, yTop, Math.pow(c, 0.86)) + arch * c;
+
+            // Carve genuine 3D open cockpit recess into upper monocoque deck + raised FIA side headrest collar
+            if (c > 0.18) {
+              const topWeight = smoothBand(0.18, 0.58, c);
+              const innerTub = 1.0 - smoothBand(0.46, 0.64, absS);
+              y -= 0.22 * tubZ * innerTub * topWeight;
+
+              const collarRim = smoothBand(0.54, 0.68, absS) * (1.0 - smoothBand(0.76, 0.92, absS));
+              y += 0.042 * collarZ * collarRim * topWeight;
+            }
           } else {
-            // Undercut lower chassis / keel (mid-flank down to bottom floor)
             const t = Math.pow(-c, 0.82);
             halfW = THREE.MathUtils.lerp(wMid, wBot, t);
             y = THREE.MathUtils.lerp(yMid, yBot, t);
           }
 
-          const x = Math.sign(s) * Math.pow(Math.abs(s), 0.86) * halfW;
+          const x = Math.sign(s) * Math.pow(absS, latExp) * halfW;
           positions.push(x, y, z);
-          // UV mapped cleanly so top spine is u=0.5 and flanks wrap symmetrically
           uvs.push(u, 1.0 - tz);
         }
       }
@@ -1987,8 +2192,7 @@
           const b = a + 1;
           const c = a + rowStride;
           const d = c + 1;
-          indices.push(a, b, c);
-          indices.push(b, d, c);
+          indices.push(a, b, c, b, d, c);
         }
       }
 
@@ -2000,23 +2204,22 @@
       return geo;
     }
 
-    // Builds sculpted ground-effect F1 sidepod (for side = +1 right or -1 left)
+    // Builds sculpted ground-effect F1 sidepod with shark-mouth overbite inlet & upper downwash water-slide channel
     function buildSidepodGeometry(side = 1) {
-      // Stations from front radiator intake (z = +0.72) sweeping back to coke-bottle rear (z = -1.65)
       const stations = [
-        { z: 0.74, xIn: 0.25, xOut: 0.72, yBot: 0.20, yMid: 0.42, yTop: 0.56, undercut: 0.16 },
-        { z: 0.52, xIn: 0.25, xOut: 0.81, yBot: 0.13, yMid: 0.39, yTop: 0.58, undercut: 0.23 },
-        { z: 0.10, xIn: 0.24, xOut: 0.79, yBot: 0.10, yMid: 0.35, yTop: 0.55, undercut: 0.22 },
-        { z: -0.45, xIn: 0.22, xOut: 0.68, yBot: 0.09, yMid: 0.30, yTop: 0.47, undercut: 0.16 },
-        { z: -1.05, xIn: 0.19, xOut: 0.48, yBot: 0.09, yMid: 0.24, yTop: 0.38, undercut: 0.09 },
-        { z: -1.68, xIn: 0.15, xOut: 0.26, yBot: 0.10, yMid: 0.21, yTop: 0.31, undercut: 0.03 }
+        { z: 0.78, xIn: 0.24, xOut: 0.75, yBot: 0.24, yMid: 0.44, yTop: 0.555, undercut: 0.19, gulley: 0.008 },
+        { z: 0.56, xIn: 0.24, xOut: 0.85, yBot: 0.14, yMid: 0.40, yTop: 0.575, undercut: 0.28, gulley: 0.024 },
+        { z: 0.12, xIn: 0.23, xOut: 0.83, yBot: 0.10, yMid: 0.35, yTop: 0.540, undercut: 0.26, gulley: 0.042 },
+        { z: -0.46, xIn: 0.21, xOut: 0.70, yBot: 0.09, yMid: 0.29, yTop: 0.455, undercut: 0.18, gulley: 0.046 },
+        { z: -1.08, xIn: 0.18, xOut: 0.48, yBot: 0.09, yMid: 0.23, yTop: 0.360, undercut: 0.10, gulley: 0.026 },
+        { z: -1.72, xIn: 0.14, xOut: 0.24, yBot: 0.10, yMid: 0.20, yTop: 0.285, undercut: 0.03, gulley: 0.005 }
       ];
 
       const mk = (fn) => new THREE.CatmullRomCurve3(stations.map((s, i) => new THREE.Vector3(s.z, fn(s), i * 0.001)));
       const cZ = mk(s => s.z), cXIn = mk(s => s.xIn), cXOut = mk(s => s.xOut);
-      const cYBot = mk(s => s.yBot), cYMid = mk(s => s.yMid), cYTop = mk(s => s.yTop), cUC = mk(s => s.undercut);
+      const cYBot = mk(s => s.yBot), cYTop = mk(s => s.yTop), cUC = mk(s => s.undercut), cGul = mk(s => s.gulley);
 
-      const uSeg = 26, zSeg = 42;
+      const uSeg = 30, zSeg = 46;
       const pos = [], uvs = [], idx = [];
 
       for (let iz = 0; iz <= zSeg; iz++) {
@@ -2025,34 +2228,44 @@
         const xIn = cXIn.getPoint(tz).y;
         const xOut = cXOut.getPoint(tz).y;
         const yBot = cYBot.getPoint(tz).y;
-        const yMid = cYMid.getPoint(tz).y;
         const yTop = cYTop.getPoint(tz).y;
         const uc = cUC.getPoint(tz).y;
+        const gulley = cGul.getPoint(tz).y;
 
         for (let iu = 0; iu <= uSeg; iu++) {
           const u = iu / uSeg;
           const ang = u * Math.PI * 2;
-          // Loop around cross-section of sidepod
           const cx = (xIn + xOut) * 0.5;
           const rx = (xOut - xIn) * 0.5;
           const cy = (yBot + yTop) * 0.5;
           const ry = (yTop - yBot) * 0.5;
 
-          let lx = cx + Math.sin(ang) * rx;
-          let ly = cy + Math.cos(ang) * ry;
+          const sA = Math.sin(ang);
+          const cA = Math.cos(ang);
+          let lx = cx + Math.sign(sA) * Math.pow(Math.abs(sA), 0.88) * rx;
+          let ly = cy + cA * ry;
 
-          // Carve dramatic F1 ground-effect undercut channel on lower-outer quadrant!
-          if (Math.sin(ang) > 0 && Math.cos(ang) < 0) {
-            const factor = Math.sin(ang) * (-Math.cos(ang));
+          // Deep ground-effect undercut canyon along lower-outer flank
+          if (sA > 0 && cA < 0) {
+            const factor = sA * (-cA);
             lx -= uc * factor;
-            ly += uc * 0.32 * factor;
+            ly += uc * 0.36 * factor;
           }
-          // Downwash slope across upper outer shoulder
-          if (Math.sin(ang) > 0 && Math.cos(ang) > 0) {
-            ly -= Math.pow(Math.sin(ang), 1.4) * 0.045 * (0.3 + tz);
+          // Modern F1 water-slide downwash channel carved along upper deck + crisp outer shoulder ridge
+          if (cA > 0) {
+            const midDeckBell = Math.exp(-Math.pow((sA - 0.15) * 2.4, 2));
+            ly -= gulley * cA * midDeckBell;
+            if (sA > 0) {
+              ly -= Math.pow(sA, 1.5) * 0.048 * (0.25 + tz);
+            }
+          }
+          // Shark-mouth overbite forward projection at radiator intake lip
+          let lz = z;
+          if (tz < 0.12 && cA > 0.25) {
+            lz += (1 - tz / 0.12) * cA * 0.065;
           }
 
-          pos.push(lx * side, ly, z);
+          pos.push(lx * side, ly, lz);
           uvs.push(side > 0 ? 0.65 + u * 0.3 : 0.35 - u * 0.3, 0.35 + tz * 0.5);
         }
       }
@@ -2079,11 +2292,11 @@
       return geo;
     }
 
-    // Swept & Curved Airfoil Wing Flap BufferGeometry (for authentic multi-element F1 Front & Rear Wings)
-    function buildCurvedWingElement({ span = 1.92, chordRoot = 0.28, chordTip = 0.21, sweep = -0.14, droop = -0.02, camber = 0.032, pitch = -0.18, spanSeg = 36, profileSeg = 14 }) {
+    // Swept & Curved Airfoil Wing Flap BufferGeometry
+    function buildCurvedWingElement({ span = 1.96, chordRoot = 0.28, chordTip = 0.21, sweep = -0.14, droop = -0.02, camber = 0.032, pitch = -0.18, spanSeg = 36, profileSeg = 14 }) {
       const pos = [], uvs = [], idx = [];
       for (let is = 0; is <= spanSeg; is++) {
-        const ts = (is / spanSeg) * 2 - 1; // -1 to +1 across span
+        const ts = (is / spanSeg) * 2 - 1;
         const absS = Math.abs(ts);
         const x = ts * (span * 0.5);
         const chord = THREE.MathUtils.lerp(chordRoot, chordTip, Math.pow(absS, 1.3));
@@ -2092,18 +2305,16 @@
         const localPitch = pitch * (1.0 - absS * 0.25);
 
         for (let ip = 0; ip <= profileSeg; ip++) {
-          const tp = ip / profileSeg; // 0..1 around airfoil
+          const tp = ip / profileSeg;
           const ang = tp * Math.PI * 2;
-          // NACA-style cambered airfoil section
-          const xc = 0.5 * (1 - Math.cos(ang)); // 0 at leading edge (+Z), 1 at trailing edge (-Z)
+          const xc = 0.5 * (1 - Math.cos(ang));
           const thick = 0.13 * (0.2969 * Math.sqrt(xc + 0.001) - 0.1260 * xc - 0.3516 * xc * xc + 0.2843 * xc * xc * xc - 0.1015 * xc * xc * xc * xc) * 4.5;
           const meanLine = Math.sin(xc * Math.PI) * camber;
           const upperLower = Math.sin(ang) >= 0 ? 1 : -1;
 
-          let localZ = (0.5 - xc) * chord;
-          let localY = meanLine + upperLower * thick * chord;
+          const localZ = (0.5 - xc) * chord;
+          const localY = meanLine + upperLower * thick * chord;
 
-          // Apply angle of attack (pitch)
           const cosP = Math.cos(localPitch), sinP = Math.sin(localPitch);
           const rz = localZ * cosP - localY * sinP;
           const ry = localZ * sinP + localY * cosP;
@@ -2130,33 +2341,34 @@
       return geo;
     }
 
-    // Shared High-Poly F1 Geometry Cache (reused by Player + AI Rival F1 cars for 60 FPS performance!)
+    // Shared High-Poly 2026 F1 Geometry Cache
     function createSharedF1Geometries() {
-      // 1. Sculpted Monocoque, Drooping Needle Nose, Cockpit Cowling & Tapered Engine Cover
+      // 1. Low-Slung Chined Nose, Open-Cockpit Monocoque, Roll-Hoop Airbox & Tight Coke-Bottle Tail
       const monocoqueProfiles = [
-        { z: 2.66, wBot: 0.045, wMid: 0.065, wTop: 0.045, yBot: 0.145, yMid: 0.175, yTop: 0.205, crown: 0.015 },
-        { z: 2.30, wBot: 0.085, wMid: 0.125, wTop: 0.095, yBot: 0.165, yMid: 0.225, yTop: 0.285, crown: 0.025 },
-        { z: 1.80, wBot: 0.135, wMid: 0.195, wTop: 0.155, yBot: 0.190, yMid: 0.295, yTop: 0.395, crown: 0.035 },
-        { z: 1.28, wBot: 0.185, wMid: 0.265, wTop: 0.225, yBot: 0.180, yMid: 0.370, yTop: 0.510, crown: 0.045 },
-        { z: 0.75, wBot: 0.235, wMid: 0.315, wTop: 0.285, yBot: 0.130, yMid: 0.405, yTop: 0.575, crown: 0.030 },
-        { z: 0.22, wBot: 0.255, wMid: 0.335, wTop: 0.300, yBot: 0.100, yMid: 0.395, yTop: 0.560, crown: 0.020 },
-        { z: -0.22, wBot: 0.245, wMid: 0.315, wTop: 0.245, yBot: 0.095, yMid: 0.430, yTop: 0.660, crown: 0.050 },
-        { z: -0.52, wBot: 0.235, wMid: 0.285, wTop: 0.155, yBot: 0.095, yMid: 0.520, yTop: 0.895, crown: 0.075 }, // Roll hoop / airbox peak
-        { z: -1.05, wBot: 0.205, wMid: 0.245, wTop: 0.085, yBot: 0.095, yMid: 0.450, yTop: 0.785, crown: 0.055 },
-        { z: -1.65, wBot: 0.155, wMid: 0.185, wTop: 0.045, yBot: 0.105, yMid: 0.340, yTop: 0.590, crown: 0.035 },
-        { z: -2.22, wBot: 0.085, wMid: 0.105, wTop: 0.030, yBot: 0.145, yMid: 0.250, yTop: 0.355, crown: 0.015 }
+        { z: 2.74, wBot: 0.050, wMid: 0.082, wTop: 0.064, yBot: 0.135, yMid: 0.158, yTop: 0.180, crown: 0.008 },
+        { z: 2.36, wBot: 0.095, wMid: 0.140, wTop: 0.118, yBot: 0.152, yMid: 0.205, yTop: 0.252, crown: 0.012 },
+        { z: 1.84, wBot: 0.145, wMid: 0.205, wTop: 0.178, yBot: 0.175, yMid: 0.275, yTop: 0.355, crown: 0.016 },
+        { z: 1.28, wBot: 0.195, wMid: 0.270, wTop: 0.240, yBot: 0.170, yMid: 0.345, yTop: 0.455, crown: 0.020 },
+        { z: 0.76, wBot: 0.240, wMid: 0.320, wTop: 0.292, yBot: 0.125, yMid: 0.388, yTop: 0.530, crown: 0.018 },
+        { z: 0.38, wBot: 0.260, wMid: 0.342, wTop: 0.312, yBot: 0.098, yMid: 0.395, yTop: 0.548, crown: 0.015 },
+        { z: -0.05, wBot: 0.255, wMid: 0.340, wTop: 0.305, yBot: 0.095, yMid: 0.400, yTop: 0.565, crown: 0.018 },
+        { z: -0.34, wBot: 0.245, wMid: 0.310, wTop: 0.235, yBot: 0.095, yMid: 0.445, yTop: 0.680, crown: 0.045 },
+        { z: -0.56, wBot: 0.232, wMid: 0.280, wTop: 0.150, yBot: 0.095, yMid: 0.535, yTop: 0.915, crown: 0.070 }, // Airbox peak
+        { z: -1.08, wBot: 0.200, wMid: 0.238, wTop: 0.082, yBot: 0.095, yMid: 0.450, yTop: 0.785, crown: 0.050 },
+        { z: -1.68, wBot: 0.148, wMid: 0.175, wTop: 0.042, yBot: 0.105, yMid: 0.335, yTop: 0.575, crown: 0.030 },
+        { z: -2.24, wBot: 0.080, wMid: 0.098, wTop: 0.028, yBot: 0.145, yMid: 0.245, yTop: 0.340, crown: 0.012 }
       ];
-      const monocoqueGeo = buildLoftedSurface(monocoqueProfiles, 52, 84);
+      const monocoqueGeo = buildLoftedSurface(monocoqueProfiles, 56, 92);
 
       const sidepodRGeo = buildSidepodGeometry(1);
       const sidepodLGeo = buildSidepodGeometry(-1);
 
-      // Shark-fin Aero Spine behind airbox (ExtrudeGeometry)
+      // Shark-fin Aero Spine behind airbox
       const finShape = new THREE.Shape();
-      finShape.moveTo(-0.55, 0.87);
-      finShape.quadraticCurveTo(-1.05, 0.83, -1.78, 0.58);
-      finShape.lineTo(-1.78, 0.42);
-      finShape.lineTo(-0.55, 0.68);
+      finShape.moveTo(-0.56, 0.89);
+      finShape.quadraticCurveTo(-1.08, 0.84, -1.84, 0.58);
+      finShape.lineTo(-1.84, 0.41);
+      finShape.lineTo(-0.56, 0.68);
       finShape.closePath();
       const sharkFinGeo = new THREE.ExtrudeGeometry(finShape, {
         depth: 0.014,
@@ -2168,19 +2380,18 @@
       sharkFinGeo.rotateY(Math.PI / 2);
       sharkFinGeo.translate(0.007, 0, 0);
 
-      // Multi-Element Front Wing (Mainplane + 3 cascading upper flaps)
-      const fwMainGeo = buildCurvedWingElement({ span: 1.94, chordRoot: 0.30, chordTip: 0.23, sweep: -0.15, droop: 0.028, camber: -0.035, pitch: 0.10 });
-      const fwFlap1Geo = buildCurvedWingElement({ span: 1.90, chordRoot: 0.18, chordTip: 0.15, sweep: -0.14, droop: 0.024, camber: -0.030, pitch: 0.24 });
-      const fwFlap2Geo = buildCurvedWingElement({ span: 1.86, chordRoot: 0.14, chordTip: 0.12, sweep: -0.13, droop: 0.020, camber: -0.026, pitch: 0.38 });
-      const fwFlap3Geo = buildCurvedWingElement({ span: 1.78, chordRoot: 0.11, chordTip: 0.09, sweep: -0.12, droop: 0.016, camber: -0.022, pitch: 0.52 });
+      // 4-Element Cascading Swept Front Wing + Diveplane Endplates
+      const fwMainGeo = buildCurvedWingElement({ span: 1.98, chordRoot: 0.31, chordTip: 0.23, sweep: -0.17, droop: 0.030, camber: -0.036, pitch: 0.09 });
+      const fwFlap1Geo = buildCurvedWingElement({ span: 1.94, chordRoot: 0.19, chordTip: 0.15, sweep: -0.16, droop: 0.026, camber: -0.030, pitch: 0.23 });
+      const fwFlap2Geo = buildCurvedWingElement({ span: 1.90, chordRoot: 0.15, chordTip: 0.12, sweep: -0.15, droop: 0.021, camber: -0.026, pitch: 0.37 });
+      const fwFlap3Geo = buildCurvedWingElement({ span: 1.82, chordRoot: 0.11, chordTip: 0.09, sweep: -0.14, droop: 0.016, camber: -0.022, pitch: 0.50 });
 
-      // Sculpted Curved Front Wing Endplate (ExtrudeGeometry)
       const fwEndShape = new THREE.Shape();
       fwEndShape.moveTo(0, 0.0);
-      fwEndShape.lineTo(0.56, 0.0);
-      fwEndShape.quadraticCurveTo(0.62, 0.14, 0.48, 0.30);
-      fwEndShape.quadraticCurveTo(0.24, 0.33, 0.04, 0.22);
-      fwEndShape.quadraticCurveTo(-0.02, 0.10, 0, 0.0);
+      fwEndShape.lineTo(0.58, 0.0);
+      fwEndShape.quadraticCurveTo(0.65, 0.15, 0.50, 0.33);
+      fwEndShape.quadraticCurveTo(0.25, 0.35, 0.03, 0.23);
+      fwEndShape.quadraticCurveTo(-0.03, 0.10, 0, 0.0);
       const fwEndplateGeo = new THREE.ExtrudeGeometry(fwEndShape, {
         depth: 0.014,
         bevelEnabled: true,
@@ -2190,17 +2401,21 @@
       });
       fwEndplateGeo.rotateY(Math.PI / 2);
 
-      // Multi-Element Rear Wing (Spoon Mainplane + DRS Upper Flap + Lower Beam Wing + Endplates + Swan-Neck Pylons)
-      const rwMainGeo = buildCurvedWingElement({ span: 1.02, chordRoot: 0.30, chordTip: 0.26, sweep: -0.04, droop: -0.025, camber: -0.04, pitch: 0.26, spanSeg: 28 });
-      const rwFlapGeo = buildCurvedWingElement({ span: 1.00, chordRoot: 0.17, chordTip: 0.15, sweep: -0.03, droop: -0.015, camber: -0.03, pitch: 0.54, spanSeg: 28 });
-      const rwBeamGeo = buildCurvedWingElement({ span: 0.86, chordRoot: 0.18, chordTip: 0.15, sweep: -0.03, droop: 0.01, camber: -0.025, pitch: 0.22, spanSeg: 20 });
+      // Front Endplate Outer Diveplane Canard
+      const canardGeo = new THREE.BoxGeometry(0.055, 0.008, 0.26);
+      canardGeo.rotateX(0.22);
+
+      // Multi-Element Spoon Rear Wing + DRS Upper Flap + Twin-Element Beam Wing
+      const rwMainGeo = buildCurvedWingElement({ span: 1.04, chordRoot: 0.31, chordTip: 0.26, sweep: -0.04, droop: -0.032, camber: -0.042, pitch: 0.25, spanSeg: 28 });
+      const rwFlapGeo = buildCurvedWingElement({ span: 1.02, chordRoot: 0.18, chordTip: 0.16, sweep: -0.03, droop: -0.018, camber: -0.032, pitch: 0.52, spanSeg: 28 });
+      const rwBeamGeo = buildCurvedWingElement({ span: 0.88, chordRoot: 0.19, chordTip: 0.16, sweep: -0.03, droop: 0.012, camber: -0.026, pitch: 0.24, spanSeg: 20 });
 
       const rwEndShape = new THREE.Shape();
-      rwEndShape.moveTo(0.05, 0.30);
-      rwEndShape.lineTo(0.46, 0.36);
-      rwEndShape.quadraticCurveTo(0.54, 0.68, 0.48, 0.96);
-      rwEndShape.quadraticCurveTo(0.22, 0.99, 0.0, 0.90);
-      rwEndShape.quadraticCurveTo(-0.03, 0.62, 0.05, 0.30);
+      rwEndShape.moveTo(0.05, 0.28);
+      rwEndShape.lineTo(0.47, 0.35);
+      rwEndShape.quadraticCurveTo(0.56, 0.69, 0.49, 0.98);
+      rwEndShape.quadraticCurveTo(0.22, 1.01, 0.0, 0.91);
+      rwEndShape.quadraticCurveTo(-0.04, 0.62, 0.05, 0.28);
       const rwEndplateGeo = new THREE.ExtrudeGeometry(rwEndShape, {
         depth: 0.014,
         bevelEnabled: true,
@@ -2210,30 +2425,29 @@
       });
       rwEndplateGeo.rotateY(Math.PI / 2);
 
-      // Swan-neck rear wing pylon
       const pylonCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0.32, -1.85),
-        new THREE.Vector3(0, 0.62, -2.02),
-        new THREE.Vector3(0, 0.88, -2.06),
-        new THREE.Vector3(0, 0.82, -2.14)
+        new THREE.Vector3(0, 0.33, -1.85),
+        new THREE.Vector3(0, 0.64, -2.02),
+        new THREE.Vector3(0, 0.90, -2.06),
+        new THREE.Vector3(0, 0.83, -2.14)
       ]);
       const swanPylonGeo = new THREE.TubeGeometry(pylonCurve, 22, 0.016, 10, false);
 
-      // Contoured Ground-Effect Carbon Floor & Flaring Multi-Strake Rear Diffuser
+      // Ground-Effect Carbon Floor + Edge Wing Scroll + Flaring Rear Diffuser
       const floorShape = new THREE.Shape();
-      floorShape.moveTo(0, 1.35); // Front T-tray bib
-      floorShape.lineTo(0.22, 1.15);
-      floorShape.lineTo(0.28, 0.78);
-      floorShape.lineTo(0.84, 0.65); // Floor leading edge
-      floorShape.lineTo(0.82, -1.35);
-      floorShape.lineTo(0.60, -1.85);
-      floorShape.lineTo(0.54, -2.20); // Diffuser exit width
-      floorShape.lineTo(-0.54, -2.20);
-      floorShape.lineTo(-0.60, -1.85);
-      floorShape.lineTo(-0.82, -1.35);
-      floorShape.lineTo(-0.84, 0.65);
-      floorShape.lineTo(-0.28, 0.78);
-      floorShape.lineTo(-0.22, 1.15);
+      floorShape.moveTo(0, 1.38);
+      floorShape.lineTo(0.22, 1.18);
+      floorShape.lineTo(0.28, 0.82);
+      floorShape.lineTo(0.87, 0.68);
+      floorShape.lineTo(0.85, -1.36);
+      floorShape.lineTo(0.62, -1.86);
+      floorShape.lineTo(0.56, -2.22);
+      floorShape.lineTo(-0.56, -2.22);
+      floorShape.lineTo(-0.62, -1.86);
+      floorShape.lineTo(-0.85, -1.36);
+      floorShape.lineTo(-0.87, 0.68);
+      floorShape.lineTo(-0.28, 0.82);
+      floorShape.lineTo(-0.22, 1.18);
       floorShape.closePath();
       const floorGeo = new THREE.ExtrudeGeometry(floorShape, {
         depth: 0.022,
@@ -2243,143 +2457,212 @@
         bevelSegments: 3
       });
       floorGeo.rotateX(Math.PI / 2);
-      // Bend rear diffuser upward smoothly!
       const fPos = floorGeo.attributes.position;
       for (let i = 0; i < fPos.count; i++) {
         const z = fPos.getZ(i);
-        if (z < -1.45) {
-          const t = (-1.45 - z) / 0.75;
-          fPos.setY(i, fPos.getY(i) + Math.pow(t, 1.65) * 0.16);
+        if (z < -1.42) {
+          const t = (-1.42 - z) / 0.80;
+          fPos.setY(i, fPos.getY(i) + Math.pow(t, 1.62) * 0.175);
         }
       }
       floorGeo.computeVertexNormals();
 
+      // Floor Edge Wing Blade
+      const floorEdgeWingGeo = new THREE.BoxGeometry(0.055, 0.012, 1.52);
+      floorEdgeWingGeo.rotateZ(0.22);
+
       // Diffuser Vertical Venturi Strake
       const strakeShape = new THREE.Shape();
       strakeShape.moveTo(0, 0.02);
-      strakeShape.lineTo(0.62, 0.02);
-      strakeShape.lineTo(0.68, 0.21);
+      strakeShape.lineTo(0.64, 0.02);
+      strakeShape.lineTo(0.70, 0.22);
       strakeShape.lineTo(0.12, 0.11);
       strakeShape.closePath();
       const strakeGeo = new THREE.ExtrudeGeometry(strakeShape, { depth: 0.01, bevelEnabled: false });
       strakeGeo.rotateY(Math.PI / 2);
 
-      // Titanium Halo Protection System (3D Spline TubeGeometry)
+      // High-Clearance Titanium Halo (Top arch raised to y=0.825 so Cockpit camera has 100% clear road view underneath!)
       const haloHoopCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.26, 0.60, -0.34),
-        new THREE.Vector3(-0.25, 0.69, 0.04),
-        new THREE.Vector3(0.0, 0.70, 0.36),
-        new THREE.Vector3(0.25, 0.69, 0.04),
-        new THREE.Vector3(0.26, 0.60, -0.34)
+        new THREE.Vector3(-0.27, 0.60, -0.32),
+        new THREE.Vector3(-0.24, 0.79, 0.10),
+        new THREE.Vector3(0.0, 0.825, 0.42),
+        new THREE.Vector3(0.24, 0.79, 0.10),
+        new THREE.Vector3(0.27, 0.60, -0.32)
       ]);
-      const haloHoopGeo = new THREE.TubeGeometry(haloHoopCurve, 36, 0.024, 14, false);
-      const haloPillarCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0.54, 0.44),
-        new THREE.Vector3(0, 0.63, 0.40),
-        new THREE.Vector3(0, 0.70, 0.35)
-      ]);
-      const haloPillarGeo = new THREE.TubeGeometry(haloPillarCurve, 14, 0.021, 12, false);
+      const haloHoopGeo = new THREE.TubeGeometry(haloHoopCurve, 40, 0.022, 14, false);
 
-      // Tinted Curved Windscreen Aero Visor
-      const visorGeo = new THREE.CylinderGeometry(0.24, 0.27, 0.085, 24, 1, true, -Math.PI * 0.42, Math.PI * 0.84);
+      const haloPillarCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.525, 0.47),
+        new THREE.Vector3(0, 0.67, 0.45),
+        new THREE.Vector3(0, 0.82, 0.42)
+      ]);
+      const haloPillarGeo = new THREE.TubeGeometry(haloPillarCurve, 16, 0.016, 12, false);
+
+      // Crystal-Clear Low-Profile Aero Windscreen Lip
+      const visorGeo = new THREE.CylinderGeometry(0.245, 0.275, 0.055, 24, 1, true, -Math.PI * 0.40, Math.PI * 0.80);
       visorGeo.rotateY(Math.PI);
 
-      // Aerodynamic Wing-Stalk Side Mirrors
-      const mirrorPodGeo = new THREE.SphereGeometry(0.055, 18, 14);
-      mirrorPodGeo.scale(1.35, 0.62, 1.5);
+      // Sculpted Aero Mirror Housing
+      const mirrorPodGeo = new THREE.SphereGeometry(0.054, 18, 14);
+      mirrorPodGeo.scale(1.42, 0.56, 1.55);
 
-      // LatheGeometry Open-Wheel F1 Tires (Front narrower 305mm, Rear wider 405mm, radius 0.36m)
-      function makeLatheTire(width, radius = 0.355, rimR = 0.225) {
+      // Modern 2022–2026 F1 Front Over-Wheel Wake Deflector ("Wheel Brow" Curved Airfoil Blade)
+      function makeWheelBrowGeo(side = 1) {
+        const arcPts = [
+          [-side * 0.178, 0.12, -0.02],
+          [-side * 0.182, 0.28,  0.03],
+          [-side * 0.105, 0.392, 0.08],
+          [ side * 0.025, 0.405, 0.11]
+        ];
+        const curve = new THREE.CatmullRomCurve3(arcPts.map(p => new THREE.Vector3(p[0], p[1], p[2])));
+        const segs = 18;
+        const pos = [], uvs = [], idx = [];
+        for (let i = 0; i <= segs; i++) {
+          const t = i / segs;
+          const pt = curve.getPoint(t);
+          const chord = THREE.MathUtils.lerp(0.11, 0.17, Math.sin(t * Math.PI * 0.85));
+          // Leading edge (+Z) and slightly kicked-up trailing edge (-Z)
+          pos.push(pt.x, pt.y, pt.z + chord * 0.45);
+          pos.push(pt.x, pt.y + 0.016, pt.z - chord * 0.55);
+          uvs.push(t, 0, t, 1);
+          if (i < segs) {
+            const b = i * 2;
+            idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+            idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3);
+          }
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        geo.setIndex(idx);
+        geo.computeVertexNormals();
+        return geo;
+      }
+      const wheelBrowRGeo = makeWheelBrowGeo(1);
+      const wheelBrowLGeo = makeWheelBrowGeo(-1);
+
+      // Sculpted Butterfly F1 Carbon Steering Wheel (ExtrudeGeometry with ergonomic grip cutouts + shift paddles)
+      const swShape = new THREE.Shape();
+      swShape.moveTo(-0.135, 0.068);
+      swShape.quadraticCurveTo(0, 0.084, 0.135, 0.068);
+      swShape.quadraticCurveTo(0.152, 0.0, 0.132, -0.068);
+      swShape.lineTo(0.072, -0.068);
+      swShape.quadraticCurveTo(0.045, -0.038, -0.045, -0.038);
+      swShape.lineTo(-0.072, -0.068);
+      swShape.lineTo(-0.132, -0.068);
+      swShape.quadraticCurveTo(-0.152, 0.0, -0.135, 0.068);
+      // Left & right thumb holes
+      const holeL = new THREE.Path();
+      holeL.absellipse(-0.096, -0.004, 0.024, 0.038, 0, Math.PI * 2, true, 0);
+      const holeR = new THREE.Path();
+      holeR.absellipse(0.096, -0.004, 0.024, 0.038, 0, Math.PI * 2, true, 0);
+      swShape.holes.push(holeL, holeR);
+      const swFrameGeo = new THREE.ExtrudeGeometry(swShape, {
+        depth: 0.022,
+        bevelEnabled: true,
+        bevelThickness: 0.006,
+        bevelSize: 0.005,
+        bevelSegments: 3
+      });
+      swFrameGeo.translate(0, 0, -0.011);
+
+      const paddleGeo = new THREE.BoxGeometry(0.042, 0.058, 0.006);
+      const steeringWheelCarbonGeo = mergeTransformedGeometries([
+        { geo: swFrameGeo },
+        { geo: paddleGeo, matrix: composeMat4(-0.095, 0.012, 0.022, 0, -0.18, 0) },
+        { geo: paddleGeo, matrix: composeMat4(0.095, 0.012, 0.022, 0, 0.18, 0) },
+        { geo: new THREE.CylinderGeometry(0.022, 0.022, 0.18, 12), matrix: composeMat4(0, 0.005, 0.09, Math.PI / 2, 0, 0) }
+      ]);
+
+      // LatheGeometry Open-Wheel F1 Slicks (Front 325mm, Rear beefy 430mm!)
+      function makeLatheTire(width, radius = 0.358, rimR = 0.226) {
         const hw = width * 0.5;
         const pts = [];
-        const steps = 22;
+        const steps = 24;
         for (let i = 0; i <= steps; i++) {
-          const t = i / steps; // 0 inner bead -> 0.5 tread center -> 1 outer bead
+          const t = i / steps;
           let r, y;
-          if (t < 0.25) {
-            // Inner sidewall curve
-            const s = t / 0.25;
-            r = THREE.MathUtils.lerp(rimR, radius - 0.014, Math.pow(s, 0.68));
-            y = -hw + Math.sin(s * Math.PI) * (-0.016);
-          } else if (t <= 0.75) {
-            // Wide crowned slick contact patch
-            const s = (t - 0.25) / 0.5; // 0..1 across tread
-            const crown = Math.sin(s * Math.PI) * 0.014;
-            r = (radius - 0.014) + crown;
-            y = THREE.MathUtils.lerp(-hw * 0.88, hw * 0.88, s);
+          if (t < 0.24) {
+            const s = t / 0.24;
+            r = THREE.MathUtils.lerp(rimR, radius - 0.012, Math.pow(s, 0.65));
+            y = -hw + Math.sin(s * Math.PI) * (-0.018);
+          } else if (t <= 0.76) {
+            const s = (t - 0.24) / 0.52;
+            const crown = Math.sin(s * Math.PI) * 0.012;
+            r = (radius - 0.012) + crown;
+            y = THREE.MathUtils.lerp(-hw * 0.89, hw * 0.89, s);
           } else {
-            // Outer sidewall curve
-            const s = (t - 0.75) / 0.25;
-            r = THREE.MathUtils.lerp(radius - 0.014, rimR, Math.pow(s, 1.35));
-            y = hw - Math.sin((1 - s) * Math.PI) * (-0.016);
+            const s = (t - 0.76) / 0.24;
+            r = THREE.MathUtils.lerp(radius - 0.012, rimR, Math.pow(s, 1.38));
+            y = hw - Math.sin((1 - s) * Math.PI) * (-0.018);
           }
           pts.push(new THREE.Vector2(r, y));
         }
-        const geo = new THREE.LatheGeometry(pts, 44);
-        geo.rotateZ(Math.PI / 2); // Align axle along X axis!
+        const geo = new THREE.LatheGeometry(pts, 48);
+        geo.rotateZ(Math.PI / 2);
         return geo;
       }
 
-      const frontTireGeo = makeLatheTire(0.32, 0.35, 0.225);
-      const rearTireGeo = makeLatheTire(0.41, 0.355, 0.225);
+      const frontTireGeo = makeLatheTire(0.33, 0.352, 0.226);
+      const rearTireGeo = makeLatheTire(0.43, 0.360, 0.226);
 
-      // LatheGeometry Forged Alloy Rim Barrel
+      // LatheGeometry Deep-Dish Forged Alloy Rim Barrel
       function makeLatheRim(width, rimR = 0.228) {
         const hw = width * 0.46;
         const pts = [
           new THREE.Vector2(rimR, -hw),
-          new THREE.Vector2(rimR - 0.018, -hw * 0.85),
-          new THREE.Vector2(rimR - 0.025, 0),
-          new THREE.Vector2(rimR - 0.018, hw * 0.88),
-          new THREE.Vector2(rimR + 0.005, hw),
-          new THREE.Vector2(rimR - 0.015, hw * 0.96),
-          new THREE.Vector2(0.055, hw * 0.62),
-          new THREE.Vector2(0.04, hw * 0.62)
+          new THREE.Vector2(rimR - 0.018, -hw * 0.84),
+          new THREE.Vector2(rimR - 0.028, 0),
+          new THREE.Vector2(rimR - 0.018, hw * 0.86),
+          new THREE.Vector2(rimR + 0.006, hw),
+          new THREE.Vector2(rimR - 0.014, hw * 0.96),
+          new THREE.Vector2(0.058, hw * 0.56),
+          new THREE.Vector2(0.038, hw * 0.58)
         ];
-        const geo = new THREE.LatheGeometry(pts, 36);
+        const geo = new THREE.LatheGeometry(pts, 40);
         geo.rotateZ(Math.PI / 2);
         return geo;
       }
-      const frontRimGeo = makeLatheRim(0.32);
-      const rearRimGeo = makeLatheRim(0.41);
+      const frontRimGeo = makeLatheRim(0.33);
+      const rearRimGeo = makeLatheRim(0.43);
 
-      // Sidewall Ring Decal Disc (displays procedural Pirelli-style curved lettering & stripes cleanly)
-      const sidewallDiscGeo = new THREE.RingGeometry(0.224, 0.344, 44);
+      const sidewallDiscGeo = new THREE.RingGeometry(0.224, 0.346, 48);
       sidewallDiscGeo.rotateY(Math.PI / 2);
 
-      // Forged Rim Spokes (ExtrudeGeometry)
+      // 10-Spoke Twin-Y Forged Motorsport Rim Spokes
       const spokeShape = new THREE.Shape();
-      spokeShape.moveTo(-0.011, 0.048);
-      spokeShape.lineTo(0.011, 0.048);
-      spokeShape.lineTo(0.008, 0.212);
-      spokeShape.lineTo(-0.008, 0.212);
+      spokeShape.moveTo(-0.007, 0.050);
+      spokeShape.lineTo(0.007, 0.050);
+      spokeShape.lineTo(0.0055, 0.214);
+      spokeShape.lineTo(-0.0055, 0.214);
       spokeShape.closePath();
-      const spokeGeo = new THREE.ExtrudeGeometry(spokeShape, { depth: 0.016, bevelEnabled: true, bevelSize: 0.002, bevelThickness: 0.002, bevelSegments: 2 });
+      const spokeGeo = new THREE.ExtrudeGeometry(spokeShape, { depth: 0.014, bevelEnabled: true, bevelSize: 0.002, bevelThickness: 0.002, bevelSegments: 2 });
       spokeGeo.rotateY(Math.PI / 2);
 
-      // Ventilated Brake Disc
-      const brakeDiscGeo = new THREE.CylinderGeometry(0.168, 0.168, 0.028, 32);
+      const brakeDiscGeo = new THREE.CylinderGeometry(0.172, 0.172, 0.030, 32);
       brakeDiscGeo.rotateZ(Math.PI / 2);
 
-      // Aerofoil-section Carbon Wishbone Strut
       const strutGeo = new THREE.CylinderGeometry(0.013, 0.013, 1.0, 10);
-      strutGeo.scale(0.55, 1.0, 1.65);
+      strutGeo.scale(0.52, 1.0, 1.72);
 
-      // Pre-merge Rim Barrel + 7 Extruded Forged Spokes per wheel side (cuts 32 draw calls -> 4!)
       function makeMergedRimWithSpokes(rimBarrelGeo, width, side) {
         const halfW = width * 0.455;
         const parts = [{ geo: rimBarrelGeo, matrix: composeMat4(0, 0, 0, 0, side < 0 ? Math.PI : 0, 0) }];
-        for (let sp = 0; sp < 7; sp++) {
-          const m = new THREE.Matrix4().makeRotationX((sp / 7) * Math.PI * 2);
-          m.setPosition(side * (halfW * 0.62), 0, 0);
-          parts.push({ geo: spokeGeo, matrix: m });
+        // 5 Twin-Y pairs = 10 forged angled spokes!
+        for (let pair = 0; pair < 5; pair++) {
+          const baseAng = (pair / 5) * Math.PI * 2;
+          for (const splay of [-0.14, 0.14]) {
+            const m = new THREE.Matrix4().makeRotationX(baseAng + splay);
+            m.setPosition(side * (halfW * 0.60), 0, 0);
+            parts.push({ geo: spokeGeo, matrix: m });
+          }
         }
         return mergeTransformedGeometries(parts);
       }
-      const frontRimRGeo = makeMergedRimWithSpokes(frontRimGeo, 0.32, 1);
-      const frontRimLGeo = makeMergedRimWithSpokes(frontRimGeo, 0.32, -1);
-      const rearRimRGeo = makeMergedRimWithSpokes(rearRimGeo, 0.41, 1);
-      const rearRimLGeo = makeMergedRimWithSpokes(rearRimGeo, 0.41, -1);
+      const frontRimRGeo = makeMergedRimWithSpokes(frontRimGeo, 0.33, 1);
+      const frontRimLGeo = makeMergedRimWithSpokes(frontRimGeo, 0.33, -1);
+      const rearRimRGeo = makeMergedRimWithSpokes(rearRimGeo, 0.43, 1);
+      const rearRimLGeo = makeMergedRimWithSpokes(rearRimGeo, 0.43, -1);
 
       function makeMergedSidewalls(width, side) {
         const halfW = width * 0.455;
@@ -2388,59 +2671,65 @@
           { geo: sidewallDiscGeo, matrix: composeMat4(-side * halfW, 0, 0, 0, side > 0 ? Math.PI : 0, 0) }
         ]);
       }
-      const frontSidewallRGeo = makeMergedSidewalls(0.32, 1);
-      const frontSidewallLGeo = makeMergedSidewalls(0.32, -1);
-      const rearSidewallRGeo = makeMergedSidewalls(0.41, 1);
-      const rearSidewallLGeo = makeMergedSidewalls(0.41, -1);
+      const frontSidewallRGeo = makeMergedSidewalls(0.33, 1);
+      const frontSidewallLGeo = makeMergedSidewalls(0.33, -1);
+      const rearSidewallRGeo = makeMergedSidewalls(0.43, 1);
+      const rearSidewallLGeo = makeMergedSidewalls(0.43, -1);
 
-      // Pre-merge all static painted chassis & wing flap surfaces into 1 high-poly draw call!
+      // Static Painted Bodywork Batch
       const chassisPaintGeo = mergeTransformedGeometries([
         { geo: monocoqueGeo },
         { geo: sidepodRGeo },
         { geo: sidepodLGeo },
         { geo: sharkFinGeo },
-        { geo: fwFlap1Geo, matrix: composeMat4(0, 0.145, 2.34) },
-        { geo: fwFlap2Geo, matrix: composeMat4(0, 0.185, 2.23) },
-        { geo: rwFlapGeo,  matrix: composeMat4(0, 0.89, -2.18) },
-        { geo: mirrorPodGeo, matrix: composeMat4(-0.48, 0.605, 0.36) },
-        { geo: mirrorPodGeo, matrix: composeMat4(0.48, 0.605, 0.36) }
+        { geo: fwFlap1Geo, matrix: composeMat4(0, 0.142, 2.38) },
+        { geo: fwFlap2Geo, matrix: composeMat4(0, 0.180, 2.26) },
+        { geo: rwFlapGeo,  matrix: composeMat4(0, 0.90, -2.18) },
+        { geo: mirrorPodGeo, matrix: composeMat4(-0.50, 0.605, 0.34) },
+        { geo: mirrorPodGeo, matrix: composeMat4(0.50, 0.605, 0.34) }
       ]);
 
-      // Pre-merge all static carbon fiber surfaces (floor, diffuser strakes, wings, endplates, swan pylons, halo, wishbones) into 1 draw call!
-      const pylonBoxGeo = new THREE.BoxGeometry(0.016, 0.10, 0.16);
+      // Static Carbon Fiber Aero & Double-Wishbone Suspension Batch (Note: haloPillarGeo kept separate for Cockpit cam visibility!)
+      const pylonBoxGeo = new THREE.BoxGeometry(0.016, 0.10, 0.17);
       const drsPodGeo = new THREE.CylinderGeometry(0.018, 0.022, 0.18, 12);
-      const stalkBoxGeo = new THREE.BoxGeometry(0.16, 0.012, 0.045);
-      const tCamBarGeo = new THREE.BoxGeometry(0.24, 0.022, 0.045);
+      const stalkBoxGeo = new THREE.BoxGeometry(0.18, 0.011, 0.045);
+      const tCamBarGeo = new THREE.BoxGeometry(0.25, 0.022, 0.045);
+      const seatTubGeo = new THREE.BoxGeometry(0.36, 0.16, 0.62);
 
       const carbonParts = [
-        { geo: floorGeo, matrix: composeMat4(0, 0.075, 0) },
-        { geo: fwMainGeo, matrix: composeMat4(0, 0.11, 2.48) },
-        { geo: fwEndplateGeo, matrix: composeMat4(-0.965, 0.08, 2.02) },
-        { geo: fwEndplateGeo, matrix: composeMat4(0.965, 0.08, 2.02) },
-        { geo: pylonBoxGeo, matrix: composeMat4(-0.075, 0.15, 2.38) },
-        { geo: pylonBoxGeo, matrix: composeMat4(0.075, 0.15, 2.38) },
-        { geo: rwMainGeo, matrix: composeMat4(0, 0.78, -2.08) },
+        { geo: floorGeo, matrix: composeMat4(0, 0.072, 0) },
+        { geo: floorEdgeWingGeo, matrix: composeMat4(0.84, 0.095, -0.25) },
+        { geo: floorEdgeWingGeo, matrix: composeMat4(-0.84, 0.095, -0.25, 0, Math.PI, 0) },
+        { geo: fwMainGeo, matrix: composeMat4(0, 0.105, 2.53) },
+        { geo: fwEndplateGeo, matrix: composeMat4(-0.985, 0.075, 2.04) },
+        { geo: fwEndplateGeo, matrix: composeMat4(0.985, 0.075, 2.04) },
+        { geo: canardGeo, matrix: composeMat4(-1.01, 0.21, 2.28) },
+        { geo: canardGeo, matrix: composeMat4(1.01, 0.21, 2.28) },
+        { geo: pylonBoxGeo, matrix: composeMat4(-0.078, 0.145, 2.44) },
+        { geo: pylonBoxGeo, matrix: composeMat4(0.078, 0.145, 2.44) },
+        { geo: rwMainGeo, matrix: composeMat4(0, 0.79, -2.08) },
         { geo: rwBeamGeo, matrix: composeMat4(0, 0.36, -2.08) },
-        { geo: drsPodGeo, matrix: composeMat4(0, 0.91, -2.12, Math.PI / 2, 0, 0) },
-        { geo: rwEndplateGeo, matrix: composeMat4(-0.51, 0.02, -1.86, 0, Math.PI, 0) },
-        { geo: rwEndplateGeo, matrix: composeMat4(0.51, 0.02, -1.86, 0, Math.PI, 0) },
-        { geo: swanPylonGeo, matrix: composeMat4(-0.065, 0, 0) },
-        { geo: swanPylonGeo, matrix: composeMat4(0.065, 0, 0) },
+        { geo: drsPodGeo, matrix: composeMat4(0, 0.92, -2.12, Math.PI / 2, 0, 0) },
+        { geo: rwEndplateGeo, matrix: composeMat4(-0.52, 0.02, -1.86, 0, Math.PI, 0) },
+        { geo: rwEndplateGeo, matrix: composeMat4(0.52, 0.02, -1.86, 0, Math.PI, 0) },
+        { geo: swanPylonGeo, matrix: composeMat4(-0.068, 0, 0) },
+        { geo: swanPylonGeo, matrix: composeMat4(0.068, 0, 0) },
         { geo: haloHoopGeo },
-        { geo: haloPillarGeo },
-        { geo: stalkBoxGeo, matrix: composeMat4(-0.38, 0.58, 0.36, 0, 0, -0.18) },
-        { geo: stalkBoxGeo, matrix: composeMat4(0.38, 0.58, 0.36, 0, 0, 0.18) },
-        { geo: tCamBarGeo, matrix: composeMat4(0, 0.935, -0.46) }
+        { geo: stalkBoxGeo, matrix: composeMat4(-0.39, 0.58, 0.34, 0, 0, -0.16) },
+        { geo: stalkBoxGeo, matrix: composeMat4(0.39, 0.58, 0.34, 0, 0, 0.16) },
+        { geo: tCamBarGeo, matrix: composeMat4(0, 0.955, -0.48) },
+        { geo: seatTubGeo, matrix: composeMat4(0, 0.36, -0.02) }
       ];
-      for (const sx of [-0.42, -0.22, 0.22, 0.42]) {
-        carbonParts.push({ geo: strakeGeo, matrix: composeMat4(sx, 0.06, -1.52, 0, Math.PI, 0) });
+      // 6 Rear Diffuser Venturi Strakes
+      for (const sx of [-0.46, -0.30, -0.14, 0.14, 0.30, 0.46]) {
+        carbonParts.push({ geo: strakeGeo, matrix: composeMat4(sx, 0.058, -1.54, 0, Math.PI, 0) });
       }
 
       const wheelSpecStatic = [
-        { x: -0.84, y: 0.35, z: 1.56, front: true, side: -1 },
-        { x:  0.84, y: 0.35, z: 1.56, front: true, side:  1 },
-        { x: -0.82, y: 0.355, z: -1.52, front: false, side: -1 },
-        { x:  0.82, y: 0.355, z: -1.52, front: false, side:  1 }
+        { x: -0.87, y: 0.352, z: 1.56, front: true, side: -1 },
+        { x:  0.87, y: 0.352, z: 1.56, front: true, side:  1 },
+        { x: -0.85, y: 0.360, z: -1.54, front: false, side: -1 },
+        { x:  0.85, y: 0.360, z: -1.54, front: false, side:  1 }
       ];
       const pushStrut = (p1, p2) => {
         const dir = new THREE.Vector3().subVectors(p2, p1);
@@ -2452,55 +2741,67 @@
       };
       for (const ws of wheelSpecStatic) {
         const chX = ws.side * (ws.front ? 0.21 : 0.19);
-        const upX = ws.x - ws.side * 0.14;
-        pushStrut(new THREE.Vector3(chX, 0.41, ws.z + 0.18), new THREE.Vector3(upX, 0.43, ws.z));
-        pushStrut(new THREE.Vector3(chX, 0.41, ws.z - 0.18), new THREE.Vector3(upX, 0.43, ws.z));
-        pushStrut(new THREE.Vector3(chX, 0.20, ws.z + 0.16), new THREE.Vector3(upX, 0.24, ws.z));
-        pushStrut(new THREE.Vector3(chX, 0.20, ws.z - 0.16), new THREE.Vector3(upX, 0.24, ws.z));
-        pushStrut(new THREE.Vector3(chX, 0.52, ws.z + 0.04), new THREE.Vector3(upX, 0.26, ws.z));
+        const upX = ws.x - ws.side * 0.15;
+        pushStrut(new THREE.Vector3(chX, 0.41, ws.z + 0.19), new THREE.Vector3(upX, 0.43, ws.z));
+        pushStrut(new THREE.Vector3(chX, 0.41, ws.z - 0.19), new THREE.Vector3(upX, 0.43, ws.z));
+        pushStrut(new THREE.Vector3(chX, 0.19, ws.z + 0.17), new THREE.Vector3(upX, 0.24, ws.z));
+        pushStrut(new THREE.Vector3(chX, 0.19, ws.z - 0.17), new THREE.Vector3(upX, 0.24, ws.z));
+        pushStrut(new THREE.Vector3(chX, 0.50, ws.z + 0.05), new THREE.Vector3(upX, 0.26, ws.z));
       }
       const chassisCarbonGeo = mergeTransformedGeometries(carbonParts);
 
-      // Pre-merge dark intakes + cockpit tub recess
-      const radCircleGeo = new THREE.CircleGeometry(0.17, 18);
+      // Dark Radiator & Airbox Intakes
+      const radCircleGeo = new THREE.CircleGeometry(0.165, 18);
       const airCircleGeo = new THREE.CircleGeometry(0.105, 16);
-      const cockpitBoxGeo = new THREE.BoxGeometry(0.44, 0.14, 0.72);
       const chassisIntakesGeo = mergeTransformedGeometries([
-        { geo: radCircleGeo, matrix: composeMat4(0.49, 0.41, 0.745, 0, 0, 0, 1.25, 0.78, 1) },
-        { geo: radCircleGeo, matrix: composeMat4(-0.49, 0.41, 0.745, 0, 0, 0, 1.25, 0.78, 1) },
-        { geo: airCircleGeo, matrix: composeMat4(0, 0.80, -0.37, 0, 0, 0, 0.95, 1.15, 1) },
-        { geo: cockpitBoxGeo, matrix: composeMat4(0, 0.51, 0.02) }
+        { geo: radCircleGeo, matrix: composeMat4(0.51, 0.42, 0.785, 0, 0, 0, 1.32, 0.72, 1) },
+        { geo: radCircleGeo, matrix: composeMat4(-0.51, 0.42, 0.785, 0, 0, 0, 1.32, 0.72, 1) },
+        { geo: airCircleGeo, matrix: composeMat4(0, 0.815, -0.39, 0, 0, 0, 0.95, 1.15, 1) }
       ]);
 
-      // Pre-merge accent trim (upper front wing flap + T-cam pod)
-      const tCamPodGeo = new THREE.BoxGeometry(0.045, 0.07, 0.11);
+      // Accent Trim (Upper Front Wing Flap + T-Cam Pod)
+      const tCamPodGeo = new THREE.BoxGeometry(0.046, 0.072, 0.115);
       const chassisAccentGeo = mergeTransformedGeometries([
-        { geo: fwFlap3Geo, matrix: composeMat4(0, 0.225, 2.14) },
-        { geo: tCamPodGeo, matrix: composeMat4(0, 0.90, -0.46) }
+        { geo: fwFlap3Geo, matrix: composeMat4(0, 0.218, 2.16) },
+        { geo: tCamPodGeo, matrix: composeMat4(0, 0.92, -0.48) }
       ]);
 
-      // Pre-merge mirror chrome inserts
+      // Mirror Chrome + Diagonal Metallic Floor Stay Rods + Central Titanium Exhaust & Twin Wastegates
       const mGlassCircle = new THREE.CircleGeometry(0.036, 16);
       const mirrorGlassGeo = mergeTransformedGeometries([
-        { geo: mGlassCircle, matrix: composeMat4(-0.48, 0.605, 0.302, 0, Math.PI - 0.15, 0, 1.3, 0.72, 1) },
-        { geo: mGlassCircle, matrix: composeMat4(0.48, 0.605, 0.302, 0, Math.PI + 0.15, 0, 1.3, 0.72, 1) }
+        { geo: mGlassCircle, matrix: composeMat4(-0.50, 0.605, 0.282, 0, Math.PI - 0.15, 0, 1.35, 0.68, 1) },
+        { geo: mGlassCircle, matrix: composeMat4(0.50, 0.605, 0.282, 0, Math.PI + 0.15, 0, 1.35, 0.68, 1) }
       ]);
 
-      const exhaustGeo = new THREE.CylinderGeometry(0.048, 0.052, 0.18, 18, 1, true);
-      exhaustGeo.rotateX(Math.PI / 2);
-      const caliperGeo = new THREE.BoxGeometry(0.06, 0.11, 0.075);
-      const scoopGeo = new THREE.BoxGeometry(0.04, 0.16, 0.14);
-      const wheelNutGeo = new THREE.CylinderGeometry(0.036, 0.042, 0.05, 12);
+      const mainPipe = new THREE.CylinderGeometry(0.052, 0.056, 0.20, 20, 1, true);
+      const wastePipe = new THREE.CylinderGeometry(0.021, 0.023, 0.17, 14, 1, true);
+      const stayRod = new THREE.CylinderGeometry(0.005, 0.005, 0.42, 8);
+      const exhaustClusterGeo = mergeTransformedGeometries([
+        { geo: mainPipe, matrix: composeMat4(0, 0.34, -2.20, Math.PI / 2, 0, 0) },
+        { geo: wastePipe, matrix: composeMat4(-0.078, 0.325, -2.18, Math.PI / 2, 0, 0) },
+        { geo: wastePipe, matrix: composeMat4(0.078, 0.325, -2.18, Math.PI / 2, 0, 0) },
+        { geo: stayRod, matrix: composeMat4(0.64, 0.22, -1.05, 0, 0, -0.78) },
+        { geo: stayRod, matrix: composeMat4(-0.64, 0.22, -1.05, 0, 0, 0.78) }
+      ]);
+
+      const caliperGeo = new THREE.BoxGeometry(0.062, 0.115, 0.078);
+      const scoopGeo = new THREE.CylinderGeometry(0.186, 0.186, 0.08, 22, 1, true, 0, Math.PI * 1.35);
+      scoopGeo.rotateZ(Math.PI / 2);
+      const wheelNutGeo = new THREE.CylinderGeometry(0.036, 0.044, 0.052, 14);
       wheelNutGeo.rotateZ(Math.PI / 2);
 
       return {
         chassisPaintGeo,
         chassisCarbonGeo,
+        haloPillarGeo,
         chassisIntakesGeo,
         chassisAccentGeo,
         mirrorGlassGeo,
-        exhaustGeo,
+        exhaustClusterGeo,
         visorGeo,
+        wheelBrowRGeo,
+        wheelBrowLGeo,
+        steeringWheelCarbonGeo,
         frontTireGeo,
         rearTireGeo,
         frontRimRGeo,
@@ -2520,118 +2821,120 @@
 
     function buildFormulaCar(geos, texPack, liveryCfg, isPlayer = false) {
       const root = new THREE.Group();
-      const bodyGroup = new THREE.Group(); // Pitches & rolls with weight transfer!
+      const bodyGroup = new THREE.Group();
       root.add(bodyGroup);
 
-      // --- PBR Materials (MeshPhysicalMaterial across EVERY surface!) ---
+      // --- PBR Materials (Automotive Clearcoat Metallic, Twill Carbon, Forged Alloy & Matte Rubber) ---
       const liveryMap = texPack.createLiveryTextures(
         liveryCfg.primary,
         liveryCfg.accent,
         liveryCfg.secondary,
         liveryCfg.number,
-        liveryCfg.sponsor
+        liveryCfg.sponsor,
+        isPlayer
       );
 
       const paintMat = new THREE.MeshPhysicalMaterial({
         map: liveryMap,
         normalMap: texPack.chassisNormal,
-        normalScale: new THREE.Vector2(0.45, 0.45),
-        metalness: 0.84,
-        roughness: 0.15,
+        normalScale: new THREE.Vector2(0.42, 0.42),
+        metalness: 0.86,
+        roughness: 0.12,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.035,
+        clearcoatRoughness: 0.025,
         clearcoatNormalMap: texPack.flakeNormal,
-        clearcoatNormalScale: new THREE.Vector2(0.12, 0.12),
-        anisotropy: 0.42,
+        clearcoatNormalScale: new THREE.Vector2(0.10, 0.10),
+        anisotropy: 0.48,
         anisotropyRotation: Math.PI * 0.5,
-        envMapIntensity: 1.65
+        envMapIntensity: 1.85
       });
 
       const accentPaintMat = new THREE.MeshPhysicalMaterial({
         color: new THREE.Color(liveryCfg.accent),
         normalMap: texPack.flakeNormal,
-        normalScale: new THREE.Vector2(0.15, 0.15),
-        metalness: 0.78,
-        roughness: 0.18,
+        normalScale: new THREE.Vector2(0.14, 0.14),
+        metalness: 0.82,
+        roughness: 0.15,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-        anisotropy: 0.35,
-        envMapIntensity: 1.5
+        clearcoatRoughness: 0.03,
+        anisotropy: 0.38,
+        envMapIntensity: 1.7
       });
 
       const carbonMat = new THREE.MeshPhysicalMaterial({
         map: texPack.carbonMap,
         normalMap: texPack.carbonNormal,
         normalScale: new THREE.Vector2(0.55, 0.55),
-        metalness: 0.28,
-        roughness: 0.32,
-        clearcoat: 0.68,
-        clearcoatRoughness: 0.16,
-        anisotropy: 0.35,
-        envMapIntensity: 1.35
+        metalness: 0.30,
+        roughness: 0.28,
+        clearcoat: 0.76,
+        clearcoatRoughness: 0.14,
+        anisotropy: 0.38,
+        envMapIntensity: 1.45
       });
 
       const darkIntakeMat = new THREE.MeshPhysicalMaterial({
-        color: 0x07080a,
-        metalness: 0.4,
-        roughness: 0.75,
-        clearcoat: 0.1
+        color: 0x060709,
+        metalness: 0.35,
+        roughness: 0.78,
+        clearcoat: 0.08
       });
 
       const tireSideMap = texPack.createTireSidewallTexture(liveryCfg.tireStripe, liveryCfg.tireLabel);
       const tireMat = new THREE.MeshPhysicalMaterial({
-        color: 0x1a1c20,
+        color: 0x16181c,
         normalMap: texPack.flakeNormal,
-        normalScale: new THREE.Vector2(0.28, 0.28),
-        metalness: 0.03,
-        roughness: 0.82,
-        clearcoat: 0.04,
-        clearcoatRoughness: 0.45,
-        envMapIntensity: 0.75
+        normalScale: new THREE.Vector2(0.26, 0.26),
+        metalness: 0.04,
+        roughness: 0.76,
+        clearcoat: 0.08,
+        clearcoatRoughness: 0.38,
+        envMapIntensity: 0.85
       });
 
       const tireSidewallMat = new THREE.MeshPhysicalMaterial({
         map: tireSideMap,
         normalMap: texPack.flakeNormal,
-        normalScale: new THREE.Vector2(0.2, 0.2),
-        metalness: 0.04,
-        roughness: 0.76,
-        clearcoat: 0.08,
-        envMapIntensity: 0.8
+        normalScale: new THREE.Vector2(0.18, 0.18),
+        metalness: 0.05,
+        roughness: 0.72,
+        clearcoat: 0.12,
+        envMapIntensity: 0.88
       });
 
       const rimMat = new THREE.MeshPhysicalMaterial({
-        color: 0xcfd5de,
+        color: 0xd5dbe4,
         normalMap: texPack.brushedNormal,
-        normalScale: new THREE.Vector2(0.4, 0.4),
-        metalness: 0.94,
-        roughness: 0.22,
-        clearcoat: 0.45,
-        clearcoatRoughness: 0.12,
-        anisotropy: 0.75,
-        envMapIntensity: 1.6
+        normalScale: new THREE.Vector2(0.38, 0.38),
+        metalness: 0.95,
+        roughness: 0.19,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.10,
+        anisotropy: 0.80,
+        envMapIntensity: 1.75
       });
 
       const brakeDiscMat = new THREE.MeshPhysicalMaterial({
         color: 0x3b3e45,
         normalMap: texPack.brushedNormal,
-        metalness: 0.72,
-        roughness: 0.42,
+        metalness: 0.75,
+        roughness: 0.40,
         emissive: new THREE.Color(0xff3b08),
         emissiveIntensity: 0.0
       });
 
       const glassVisorMat = new THREE.MeshPhysicalMaterial({
-        color: 0x111924,
-        metalness: 0.12,
-        roughness: 0.04,
+        color: 0x182230,
+        metalness: 0.08,
+        roughness: 0.03,
         transparent: true,
-        opacity: 0.46,
+        opacity: 0.16,
         ior: 1.52,
-        reflectivity: 0.96,
+        reflectivity: 0.95,
         clearcoat: 1.0,
         clearcoatRoughness: 0.02,
-        envMapIntensity: 2.0,
+        envMapIntensity: 1.8,
+        depthWrite: false,
         side: THREE.DoubleSide
       });
 
@@ -2661,29 +2964,35 @@
       carbonBody.castShadow = true;
       carbonBody.receiveShadow = true;
 
+      // Separate central Halo pillar so Cockpit view can hide ONLY the center bar for unobstructed road sight!
+      const haloPillarMesh = new THREE.Mesh(geos.haloPillarGeo, carbonMat);
+      haloPillarMesh.castShadow = isPlayer;
+      if (isPlayer) {
+        root.userData.haloPillarMesh = haloPillarMesh;
+      }
+
       const accentBody = new THREE.Mesh(geos.chassisAccentGeo, accentPaintMat);
       accentBody.castShadow = true;
 
       const intakesBody = new THREE.Mesh(geos.chassisIntakesGeo, darkIntakeMat);
       const mirrorGlass = new THREE.Mesh(geos.mirrorGlassGeo, mirrorChromeMat);
-      const exhaustPipe = new THREE.Mesh(geos.exhaustGeo, rimMat);
-      exhaustPipe.position.set(0, 0.34, -2.18);
+      const exhaustCluster = new THREE.Mesh(geos.exhaustClusterGeo, rimMat);
 
-      const rearLed = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.095, 0.03), rearLedMat);
-      rearLed.position.set(0, 0.23, -2.23);
+      const rearLed = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.098, 0.032), rearLedMat);
+      rearLed.position.set(0, 0.225, -2.24);
 
       const aeroVisor = new THREE.Mesh(geos.visorGeo, glassVisorMat);
-      aeroVisor.position.set(0, 0.585, 0.34);
+      aeroVisor.position.set(0, 0.562, 0.36);
 
-      bodyGroup.add(paintedBody, carbonBody, accentBody, intakesBody, mirrorGlass, exhaustPipe, rearLed, aeroVisor);
+      bodyGroup.add(paintedBody, carbonBody, haloPillarMesh, accentBody, intakesBody, mirrorGlass, exhaustCluster, rearLed, aeroVisor);
 
-      // Driver Helmet (high-gloss clearcoat dome + reflective iridium visor)
+      // Driver Helmet (high-gloss clearcoat dome + reflective iridium visor inside open cockpit tub)
       const helmetGroup = new THREE.Group();
-      helmetGroup.position.set(0, 0.60, -0.08);
-      const helmetShell = new THREE.Mesh(new THREE.SphereGeometry(0.135, 20, 14), accentPaintMat);
+      helmetGroup.position.set(0, 0.585, -0.08);
+      const helmetShell = new THREE.Mesh(new THREE.SphereGeometry(0.135, 22, 16), accentPaintMat);
       helmetShell.scale.set(0.94, 0.98, 1.08);
       const helmetVisor = new THREE.Mesh(
-        new THREE.SphereGeometry(0.138, 16, 12, -Math.PI * 0.36, Math.PI * 0.72, Math.PI * 0.28, Math.PI * 0.32),
+        new THREE.SphereGeometry(0.138, 18, 12, -Math.PI * 0.36, Math.PI * 0.72, Math.PI * 0.28, Math.PI * 0.32),
         mirrorChromeMat
       );
       helmetVisor.rotation.y = -Math.PI * 0.5;
@@ -2693,29 +3002,51 @@
       }
       bodyGroup.add(helmetGroup);
 
-      // F1 Carbon Steering Wheel inside Cockpit (rotates live with steering!)
+      // Butterfly F1 Carbon Steering Wheel inside Cockpit (with Live 3D Shift LEDs on Player Car!)
       const steerWheelGroup = new THREE.Group();
-      steerWheelGroup.position.set(0, 0.565, 0.24);
-      steerWheelGroup.rotation.x = -0.28;
-      const swBody = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.135, 0.028), carbonMat);
+      steerWheelGroup.position.set(0, 0.555, 0.26);
+      steerWheelGroup.rotation.x = -0.24;
+      const swBody = new THREE.Mesh(geos.steeringWheelCarbonGeo, carbonMat);
+      steerWheelGroup.add(swBody);
+
+      const steerLedMats = [];
       if (isPlayer) {
         const swScreen = new THREE.Mesh(
-          new THREE.PlaneGeometry(0.09, 0.045),
-          new THREE.MeshPhysicalMaterial({ color: 0x0b1320, emissive: new THREE.Color(0x22d3ee), emissiveIntensity: 0.75, roughness: 0.2 })
+          new THREE.PlaneGeometry(0.096, 0.048),
+          new THREE.MeshPhysicalMaterial({ color: 0x060d18, emissive: new THREE.Color(0x38bdf8), emissiveIntensity: 0.85, roughness: 0.18 })
         );
-        swScreen.position.set(0, 0.015, -0.016);
+        swScreen.position.set(0, 0.014, -0.013);
         swScreen.rotation.y = Math.PI;
         steerWheelGroup.add(swScreen);
+
+        // Rotary differential/ERS thumb dials
+        const dialGeo = new THREE.CylinderGeometry(0.009, 0.009, 0.008, 10);
+        dialGeo.rotateX(Math.PI / 2);
+        for (const [dx, dy, hex] of [[-0.036, -0.016, 0xe11d2a], [0.0, -0.020, 0xf59e0b], [0.036, -0.016, 0x22c55e]]) {
+          const dm = new THREE.Mesh(dialGeo, new THREE.MeshBasicMaterial({ color: hex }));
+          dm.position.set(dx, dy, -0.013);
+          steerWheelGroup.add(dm);
+        }
+
+        // 9 Physical 3D Shift-Light LEDs across upper rim of steering wheel!
+        const ledGeo = new THREE.SphereGeometry(0.0046, 8, 6);
+        for (let l = 0; l < 9; l++) {
+          const lm = new THREE.MeshBasicMaterial({ color: 0x1e2430 });
+          const ledMesh = new THREE.Mesh(ledGeo, lm);
+          const lx = (l - 4) * 0.013;
+          ledMesh.position.set(lx, 0.062 - Math.abs(l - 4) * 0.0012, -0.0125);
+          steerWheelGroup.add(ledMesh);
+          steerLedMats.push(lm);
+        }
       }
-      steerWheelGroup.add(swBody);
       bodyGroup.add(steerWheelGroup);
 
-      // --- Open Wheels, Forged Rims & Glowing Brake Discs ---
+      // --- Open Wheels, Over-Wheel Wake Deflectors, 10-Spoke Twin-Y Rims & Glowing Brake Discs ---
       const wheelSpec = [
-        { name: 'FL', x: -0.84, y: 0.35, z: 1.56, front: true, side: -1 },
-        { name: 'FR', x:  0.84, y: 0.35, z: 1.56, front: true, side:  1 },
-        { name: 'RL', x: -0.82, y: 0.355, z: -1.52, front: false, side: -1 },
-        { name: 'RR', x:  0.82, y: 0.355, z: -1.52, front: false, side:  1 }
+        { name: 'FL', x: -0.87, y: 0.352, z: 1.56, front: true, side: -1 },
+        { name: 'FR', x:  0.87, y: 0.352, z: 1.56, front: true, side:  1 },
+        { name: 'RL', x: -0.85, y: 0.360, z: -1.54, front: false, side: -1 },
+        { name: 'RR', x:  0.85, y: 0.360, z: -1.54, front: false, side:  1 }
       ];
 
       const wheels = [];
@@ -2729,10 +3060,16 @@
         const caliper = new THREE.Mesh(geos.caliperGeo, accentPaintMat);
         caliper.position.set(-ws.side * 0.04, 0.02, ws.front ? -0.13 : 0.13);
         const scoop = new THREE.Mesh(geos.scoopGeo, carbonMat);
-        scoop.position.set(-ws.side * 0.14, 0.04, 0.06);
+        scoop.position.set(-ws.side * 0.05, 0, 0);
         steerPivot.add(brakeDisc, caliper, scoop);
 
-        // Spinning wheel assembly (batched tire + batched sidewalls + batched rim+7 spokes + lock nut)
+        // Modern F1 Front Over-Wheel Wake Deflector ("Wheel Brow") on front uprights
+        if (ws.front) {
+          const browMesh = new THREE.Mesh(ws.side > 0 ? geos.wheelBrowRGeo : geos.wheelBrowLGeo, carbonMat);
+          browMesh.castShadow = isPlayer;
+          steerPivot.add(browMesh);
+        }
+
         const spinGroup = new THREE.Group();
         steerPivot.add(spinGroup);
 
@@ -2750,7 +3087,7 @@
           : (ws.side > 0 ? geos.rearRimRGeo : geos.rearRimLGeo);
         const rimMesh = new THREE.Mesh(rimGeo, rimMat);
 
-        const halfW = (ws.front ? 0.32 : 0.41) * 0.455;
+        const halfW = (ws.front ? 0.33 : 0.43) * 0.455;
         const nut = new THREE.Mesh(geos.wheelNutGeo, accentPaintMat);
         nut.position.x = ws.side * (halfW * 0.72);
 
@@ -2758,13 +3095,13 @@
         wheels.push({ steerPivot, spinGroup, front: ws.front, side: ws.side, radius: ws.y });
       }
 
-      // Soft Contact Ambient Occlusion Shadow beneath the floor!
+      // Soft Contact Ambient Occlusion Shadow beneath the floor
       const contactShadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.35, 5.45),
+        new THREE.PlaneGeometry(2.45, 5.55),
         new THREE.MeshBasicMaterial({
           map: texPack.contactShadowMap,
           transparent: true,
-          opacity: 0.84,
+          opacity: 0.86,
           depthWrite: false
         })
       );
@@ -2777,6 +3114,7 @@
         bodyGroup,
         wheels,
         steerWheelGroup,
+        steerLedMats,
         materials: {
           paintMat,
           tireMat,
@@ -2789,8 +3127,8 @@
 
     // =========================================================================
     // 5. GRAND PRIX SPLINE CIRCUIT & ENVIRONMENT BUILDER
-    //    (CatmullRomCurve3, 11.5m Asphalt, Kerbs, Gravel Traps, Tire Walls,
-    //     Grandstands, Floodlights, Starting Gantry, Trees, Mountain Silhouette)
+    //    (CatmullRomCurve3, 13.6m FIA Grade-1 Asphalt, Kerbs, Braking Markers,
+    //     Gravel Traps, Tire Walls, Grandstands, Floodlights, Gantry, Mountains)
     // =========================================================================
     function buildGrandPrixCircuit(scene, texPack) {
       // Designed Grand Prix Layout (~1,820m lap):
@@ -2820,9 +3158,9 @@
       const curve = new THREE.CatmullRomCurve3(controlPts, true, 'centripetal', 0.45);
       const totalLength = curve.getLength();
       const SAMPLES = 720;
-      const HALF_TRACK = 5.6; // 11.2m wide Grand Prix asphalt ("yaklaşık on metre genişlikte asfalt")
-      const KERB_W = 1.25;
-      const VERGE_W = 11.0;   // Run-off grass/gravel apron to barriers
+      const HALF_TRACK = 6.8; // 13.6m wide FIA Grade-1 Grand Prix asphalt for forgiving cornering & overtakes
+      const KERB_W = 1.35;
+      const VERGE_W = 10.5;   // Run-off grass/gravel apron to barriers
 
       const frames = [];
       const upVec = new THREE.Vector3(0, 1, 0);
@@ -3156,6 +3494,29 @@
         inst.castShadow = true;
         scene.add(inst);
       });
+
+      // 6b. FIA 150m / 100m / 50m Braking Zone Distance Marker Boards (enhances speed feel & forgiving corner entry!)
+      const markerGeo = new THREE.BoxGeometry(1.45, 0.92, 0.08);
+      const markerMats = texPack.brakingBoardMaps.map(mp => new THREE.MeshPhysicalMaterial({ map: mp, roughness: 0.32, clearcoat: 0.35 }));
+      // Braking zones: T1 Hairpin (right turn -> markers on left=-1), Chicane (left entry -> markers on right=+1), Final Turn (right turn -> markers on left=-1)
+      const brakingZones = [
+        { apexT: 0.258, side: -1 },
+        { apexT: 0.648, side:  1 },
+        { apexT: 0.952, side: -1 }
+      ];
+      for (const bz of brakingZones) {
+        [150, 100, 50].forEach((distM, mIdx) => {
+          const tPos = (bz.apexT - (distM / totalLength) + 1) % 1;
+          const f = frames[Math.floor(tPos * SAMPLES)];
+          const mkMesh = new THREE.Mesh(markerGeo, markerMats[mIdx]);
+          const worldP = f.p.clone().addScaledVector(f.right, bz.side * (HALF_TRACK + 2.15));
+          mkMesh.position.set(worldP.x, worldP.y + 0.56, worldP.z);
+          // Face oncoming driver (-tan)
+          mkMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), f.tan.clone().negate());
+          mkMesh.castShadow = true;
+          scene.add(mkMesh);
+        });
+      }
 
       // 7. Start / Finish Line Decal, Grid Boxes & Starting Gantry Bridge ("başlangıç kapısı") with Live 3D Start Lights
       const START_T = 0.095; // Straight section along X=0 heading +Z
@@ -3680,9 +4041,21 @@
 
     // =========================================================================
     // 7. SIMCADE F1 VEHICLE PHYSICS, AI RIVALS & REACTIVE CAMERA SYSTEM
+    //    (Forgiving High-Downforce Cornering, Punchy Short-Ratio 8-Speed Shifts,
+    //     Zero-Jitter Panoramic Cockpit Camera & Wide Dynamic Speed FOV)
     // =========================================================================
-    const GEAR_RATIOS = [0, 3.25, 2.52, 2.04, 1.70, 1.44, 1.25, 1.11, 1.00];
-    const GEAR_MAX_SPEED_MS = [0, 27, 38, 49, 59, 69, 78, 86, 95]; // Top speed ~340 km/h (94.4 m/s)
+    // Overlapping [minSpeedMs, maxSpeedMs] bands per gear (1..8) -> crisp ~4,800 RPM drop on every upshift!
+    const GEAR_BANDS_MS = [
+      [0.0,  12.0], // 0: Neutral
+      [0.0,  21.5], // 1st:   0 –  77 km/h
+      [14.0, 32.5], // 2nd:  50 – 117 km/h
+      [24.5, 43.5], // 3rd:  88 – 157 km/h
+      [35.0, 54.5], // 4th: 126 – 196 km/h
+      [46.0, 65.5], // 5th: 166 – 236 km/h
+      [57.0, 76.2], // 6th: 205 – 274 km/h
+      [67.5, 86.5], // 7th: 243 – 311 km/h
+      [78.0, 96.5]  // 8th: 281 – 347 km/h
+    ];
 
     class PlayerF1Controller {
       constructor(carObj, circuit) {
@@ -3693,24 +4066,32 @@
         this.yawRate = 0;
         this.velX = 0;
         this.velZ = 0;
-        this.speed = 0;          // m/s signed forward speed
+        this.speed = 0;
         this.absSpeed = 0;
-        this.steerAngle = 0;     // radians
-        this.slipAngle = 0;      // radians (rear slide angle)
-        this.slipRatio = 0;      // 0..1 combined tire slip intensity
+        this.longAccel = 0;
+        this.steerInputSmooth = 0;
+        this.steerAngle = 0;
+        this.slipAngle = 0;
+        this.slipRatio = 0;
         this.gear = 1;
-        this.rpm = 4200;
+        this.rpm = 4500;
         this.shiftCutTimer = 0;
-        this.pitch = 0;          // weight transfer nose dive / squat
-        this.roll = 0;           // cornering body roll
-        this.heave = 0;          // kerb suspension vibration
-        this.brakeTemp = 0;      // 0..1 drives brake disc orange-red glow!
+        this.shiftSurgeTimer = 0;
+        this.downshiftBlipTimer = 0;
+        this.shiftKick = 0;       // drives camera & HUD gear-shift punch (-1..+1)
+        this.shiftFlashTimer = 0; // drives HUD speedometer gear-pop highlight
+        this.lastShiftDir = 1;
+        this.pitch = 0;
+        this.roll = 0;
+        this.heave = 0;
+        this.brakeTemp = 0;
+        this.throttleNow = 0;
+        this.brakeNow = 0;
         this.onKerb = false;
-        this.onOffTrack = false; // grass or gravel
+        this.onOffTrack = false;
         this.onGravel = false;
         this.sparkImpact = 0;
 
-        // Lap & Race Tracking
         this.trackSampleIdx = null;
         this.trackProgress = 0;
         this.lap = 1;
@@ -3725,7 +4106,7 @@
         const gridT = (this.circuit.START_T - 0.008 - gridSlot * 0.006 + 1) % 1;
         const idx = Math.floor(gridT * this.circuit.SAMPLES);
         const f = this.circuit.frames[idx];
-        const sideOffset = (gridSlot % 2 === 0 ? -1 : 1) * 2.1;
+        const sideOffset = (gridSlot % 2 === 0 ? -1 : 1) * 2.3;
         this.pos.copy(f.p).addScaledVector(f.right, sideOffset);
         this.yaw = Math.atan2(f.tan.x, f.tan.z);
         this.yawRate = 0;
@@ -3733,151 +4114,197 @@
         this.velZ = 0;
         this.speed = 0;
         this.absSpeed = 0;
+        this.longAccel = 0;
+        this.steerInputSmooth = 0;
         this.steerAngle = 0;
         this.slipAngle = 0;
         this.slipRatio = 0;
         this.gear = 1;
-        this.rpm = 4200;
+        this.rpm = 4500;
+        this.shiftCutTimer = 0;
+        this.shiftSurgeTimer = 0;
+        this.downshiftBlipTimer = 0;
+        this.shiftKick = 0;
+        this.shiftFlashTimer = 0;
         this.pitch = 0;
         this.roll = 0;
         this.heave = 0;
         this.brakeTemp = 0;
+        this.throttleNow = 0;
+        this.brakeNow = 0;
         this.trackSampleIdx = idx;
         this.trackProgress = gridT;
         this.lap = 1;
         this.lapTime = 0;
         this.totalProgress = 0;
         this.crossedHalfway = false;
-        this.syncTransforms(0.016, false);
+        this.syncTransforms(0.016);
       }
 
       update(dt, input, isWet, canMove, vfx, pScale, audio) {
-        const throttle = canMove ? input.throttle : input.throttle * 0.35; // allow revving on grid before lights out!
+        const throttle = canMove ? input.throttle : input.throttle * 0.45;
         const brake = input.brake;
+        this.throttleNow = input.throttle;
+        this.brakeNow = brake;
 
-        // Nearest spline frame lookup for elevation, kerbs, grass/gravel, and barrier bounds
+        if (this.shiftFlashTimer > 0) this.shiftFlashTimer = Math.max(0, this.shiftFlashTimer - dt);
+        this.shiftKick = THREE.MathUtils.lerp(this.shiftKick, 0, Math.min(1, 11 * dt));
+
+        // Nearest spline frame lookup
         const sample = this.circuit.findClosestTrackSample(this.pos, this.trackSampleIdx);
         this.trackSampleIdx = sample.idx;
         const f = sample.frame;
         const absLat = Math.abs(sample.lateral);
 
         // Surface detection
-        const onKerbRight = sample.lateral > (this.circuit.HALF_TRACK - 0.35) && sample.lateral < (this.circuit.HALF_TRACK + this.circuit.KERB_W + 0.25) && sample.kerb.right;
-        const onKerbLeft = sample.lateral < -(this.circuit.HALF_TRACK - 0.35) && sample.lateral > -(this.circuit.HALF_TRACK + this.circuit.KERB_W + 0.25) && sample.kerb.left;
+        const onKerbRight = sample.lateral > (this.circuit.HALF_TRACK - 0.40) && sample.lateral < (this.circuit.HALF_TRACK + this.circuit.KERB_W + 0.35) && sample.kerb.right;
+        const onKerbLeft = sample.lateral < -(this.circuit.HALF_TRACK - 0.40) && sample.lateral > -(this.circuit.HALF_TRACK + this.circuit.KERB_W + 0.35) && sample.kerb.left;
         this.onKerb = onKerbLeft || onKerbRight;
-        this.onOffTrack = absLat > (this.circuit.HALF_TRACK + (this.onKerb ? this.circuit.KERB_W : 0.25));
+        this.onOffTrack = absLat > (this.circuit.HALF_TRACK + (this.onKerb ? this.circuit.KERB_W + 0.25 : 0.45));
         this.onGravel = this.onOffTrack && ((sample.lateral < 0 && sample.gravel.left) || (sample.lateral > 0 && sample.gravel.right));
 
         if (!canMove) {
-          // Pre-start grid revving
-          const targetRpm = 4200 + input.throttle * 7600 + Math.sin(performance.now() * 0.025) * 140;
-          this.rpm = THREE.MathUtils.lerp(this.rpm, targetRpm, 10 * dt);
-          this.gear = 0; // Neutral on grid
+          const targetRpm = 4500 + input.throttle * 8200 + Math.sin(performance.now() * 0.03) * 160;
+          this.rpm = THREE.MathUtils.lerp(this.rpm, targetRpm, 12 * dt);
+          this.gear = 0;
+          this.longAccel = 0;
           this.pos.y = f.p.y;
-          this.syncTransforms(dt, isWet);
+          this.syncTransforms(dt);
           return;
         }
 
         if (this.gear === 0) this.gear = 1;
 
-        // Forward & right unit vectors in XZ plane
         const fwdX = Math.sin(this.yaw);
         const fwdZ = Math.cos(this.yaw);
         const rightX = Math.cos(this.yaw);
         const rightZ = -Math.sin(this.yaw);
 
-        // Decompose world velocity into car local longitudinal & lateral velocity
         let vLong = this.velX * fwdX + this.velZ * fwdZ;
         let vLat = this.velX * rightX + this.velZ * rightZ;
         this.speed = vLong;
         this.absSpeed = Math.hypot(vLong, vLat);
 
-        // Speed-sensitive steering limit (prevents twitchy spin at 320 km/h while giving sharp hairpin lock at 70 km/h)
-        const maxSteer = THREE.MathUtils.lerp(0.42, 0.105, Math.min(1, this.absSpeed / 82));
-        const targetSteer = input.steer * maxSteer;
-        const steerRate = Math.abs(targetSteer) > Math.abs(this.steerAngle) ? 7.8 : 10.5;
-        this.steerAngle = THREE.MathUtils.lerp(this.steerAngle, targetSteer, Math.min(1, steerRate * dt));
+        // Progressive, Forgiving Simcade Steering Curve:
+        // Quick micro-taps stay gentle on straights; holding turns smoothly into full apex authority; releasing centers rapidly!
+        const rawSteer = input.steer;
+        const rampRate = Math.abs(rawSteer) > Math.abs(this.steerInputSmooth) ? 6.4 : 13.5;
+        this.steerInputSmooth = THREE.MathUtils.lerp(this.steerInputSmooth, rawSteer, Math.min(1, rampRate * dt));
+        const shapedSteer = Math.sign(this.steerInputSmooth) * Math.pow(Math.abs(this.steerInputSmooth), 1.22);
 
-        // Automatic 8-Speed Sequential F1 Gearbox + Rev Calculation
-        const gearTop = GEAR_MAX_SPEED_MS[this.gear];
-        const gearLow = this.gear > 1 ? GEAR_MAX_SPEED_MS[this.gear - 1] * 0.84 : 0;
-        if (vLong > gearTop * 0.96 && this.gear < 8 && this.shiftCutTimer <= 0) {
+        // Generous high-speed downforce turn-in authority (0.178 rad at 330 km/h) so sweepers never understeer off track!
+        const maxSteer = THREE.MathUtils.lerp(0.40, 0.178, Math.min(1, this.absSpeed / 86));
+        this.steerAngle = THREE.MathUtils.lerp(this.steerAngle, shapedSteer * maxSteer, Math.min(1, 14 * dt));
+
+        // Short-Ratio 8-Speed Sequential F1 Gearbox with Visceral Shift Cut & Torque Surge Kick!
+        if (this.shiftCutTimer > 0) this.shiftCutTimer -= dt;
+        if (this.shiftSurgeTimer > 0) this.shiftSurgeTimer -= dt;
+        if (this.downshiftBlipTimer > 0) this.downshiftBlipTimer -= dt;
+
+        const [bandMin, bandMax] = GEAR_BANDS_MS[this.gear];
+        if (vLong >= bandMax * 0.975 && this.gear < 8 && this.shiftCutTimer <= 0 && this.shiftSurgeTimer <= 0.04) {
           this.gear++;
-          this.shiftCutTimer = 0.065;
+          this.shiftCutTimer = 0.052;
+          this.shiftSurgeTimer = 0.17;
+          this.shiftKick = 1.0;
+          this.shiftFlashTimer = 0.28;
+          this.lastShiftDir = 1;
+          // Immediate mechanical RPM drop into new gear's powerband
+          this.rpm = Math.max(7600, this.rpm - 4300);
           if (audio) audio.triggerShift(true);
-        } else if (vLong < gearLow && this.gear > 1 && this.shiftCutTimer <= 0) {
+        } else if (this.gear > 1 && vLong < GEAR_BANDS_MS[this.gear - 1][1] * 0.78 && this.shiftCutTimer <= 0) {
           this.gear--;
-          this.shiftCutTimer = 0.045;
+          this.shiftCutTimer = 0.035;
+          this.downshiftBlipTimer = 0.11;
+          this.shiftKick = -0.55;
+          this.shiftFlashTimer = 0.22;
+          this.lastShiftDir = -1;
+          this.rpm = Math.min(12900, this.rpm + 2100);
           if (audio) audio.triggerShift(false);
         }
-        if (this.shiftCutTimer > 0) this.shiftCutTimer -= dt;
 
-        const gearSpeedRatio = Math.max(0, vLong) / GEAR_MAX_SPEED_MS[this.gear];
+        const [curMin, curMax] = GEAR_BANDS_MS[this.gear];
+        const bandFrac = THREE.MathUtils.clamp((Math.max(0, vLong) - curMin * 0.78) / Math.max(6, curMax - curMin * 0.78), 0, 1.03);
+        const blipRpm = this.downshiftBlipTimer > 0 ? 1350 : 0;
         const targetRpm = THREE.MathUtils.clamp(
-          4100 + gearSpeedRatio * 8900 + throttle * 520 + (this.slipRatio * 650),
-          4000,
-          13450
+          (this.gear === 1 ? 4600 : 7350) + bandFrac * (this.gear === 1 ? 8850 : 6100) + throttle * 380 + blipRpm,
+          4400,
+          13500
         );
-        this.rpm = THREE.MathUtils.lerp(this.rpm, targetRpm, 15 * dt);
+        const rpmFollowRate = this.shiftCutTimer > 0 ? 28 : 20;
+        this.rpm = THREE.MathUtils.lerp(this.rpm, targetRpm, Math.min(1, rpmFollowRate * dt));
 
-        // Longitudinal Forces: Engine Thrust, Carbon Brakes, Aero Drag & Off-Track Drag
-        let surfaceGrip = isWet ? 0.73 : 1.0;
-        if (this.onKerb && isWet) surfaceGrip *= 0.86; // painted wet kerbs are slick!
-        if (this.onOffTrack) surfaceGrip *= this.onGravel ? 0.52 : 0.62;
+        // Forgiving Surface Grip & Strong Ground-Effect Aero Downforce
+        let surfaceGrip = isWet ? 0.80 : 1.05;
+        if (this.onKerb && isWet) surfaceGrip *= 0.92;
+        if (this.onOffTrack) surfaceGrip *= this.onGravel ? 0.70 : 0.80;
 
-        // Aerodynamic downforce increases effective tire grip at high speed!
-        const aeroGripBoost = 1.0 + Math.min(0.65, (vLong * vLong) / (75 * 75) * 0.58);
+        const aeroGripBoost = 1.0 + Math.min(0.85, (vLong * vLong) / (68 * 68) * 0.75);
 
-        const shiftFactor = this.shiftCutTimer > 0 ? 0.25 : 1.0;
-        const lowGearTorque = THREE.MathUtils.lerp(1.22, 0.84, (this.gear - 1) / 7);
-        let driveAccel = throttle * 23.5 * lowGearTorque * shiftFactor * Math.min(1.05, surfaceGrip + 0.15);
+        // Explosive Hybrid ERS + V6 Turbo Torque with Powerband Surge & Upshift Engagement Kick!
+        let shiftTorqueMult = 1.0;
+        if (this.shiftCutTimer > 0) {
+          shiftTorqueMult = 0.15; // 52ms crisp clutch/ignition cut
+        } else if (this.shiftSurgeTimer > 0) {
+          shiftTorqueMult = 1.34; // 120ms mechanical engagement surge kick!
+        }
+
+        const rpmPowerBoost = 0.86 + 0.28 * Math.pow(THREE.MathUtils.clamp((this.rpm - 6000) / 7400, 0, 1), 1.3);
+        const gearTorqueCurve = THREE.MathUtils.lerp(1.36, 0.88, (this.gear - 1) / 7);
+        let driveAccel = throttle * 32.5 * gearTorqueCurve * rpmPowerBoost * shiftTorqueMult * Math.min(1.08, surfaceGrip + 0.18);
 
         let brakeDecel = 0;
         if (brake > 0.02) {
-          if (vLong > 1.2) {
-            // F1 high-downforce carbon brakes (~4G at high speed!)
-            brakeDecel = brake * (29.0 + Math.min(15.0, vLong * 0.18)) * surfaceGrip;
+          if (vLong > 1.0) {
+            brakeDecel = brake * (34.0 + Math.min(18.0, vLong * 0.22)) * surfaceGrip;
           } else {
-            // Reverse gear creep if stopped and holding brake
-            driveAccel -= brake * 9.5;
+            driveAccel -= brake * 11.0;
           }
         }
 
-        const aeroDrag = 0.00255 * vLong * Math.abs(vLong);
-        const rollingDrag = (this.onGravel ? 11.5 : (this.onOffTrack ? 5.8 : 0.42)) * Math.sign(vLong || 0);
-        const netLongAccel = driveAccel - brakeDecel - aeroDrag - (Math.abs(vLong) > 0.2 ? rollingDrag : 0);
+        // Natural F1 aero + engine lift-off deceleration (helps tuck nose effortlessly into corners when lifting throttle!)
+        const coastEngineBrake = (throttle < 0.05 && brake < 0.05 && vLong > 6) ? (3.2 + (vLong / 90) * 3.4) : 0;
+        const aeroDrag = 0.00248 * vLong * Math.abs(vLong);
+        const rollingDrag = (this.onGravel ? 4.6 : (this.onOffTrack ? 2.2 : 0.35)) * Math.sign(vLong || 0);
+        const netLongAccel = driveAccel - brakeDecel - coastEngineBrake - aeroDrag - (Math.abs(vLong) > 0.2 ? rollingDrag : 0);
+        this.longAccel = THREE.MathUtils.lerp(this.longAccel, netLongAccel, Math.min(1, 14 * dt));
 
         vLong += netLongAccel * dt;
-        vLong = THREE.MathUtils.clamp(vLong, -14, 94.5); // Cap ~340 km/h
+        vLong = THREE.MathUtils.clamp(vLong, -15, 96.2); // Top speed ~346 km/h
 
-        // Lateral Cornering & Oversteer Slip Model ("aşırı döndürmede kayma", wet slip!)
+        // Forgiving High-Grip Cornering & Active Simcade Yaw Stability Model
         const wheelbase = 3.08;
-        const lowSpeedTurn = Math.min(1, Math.abs(vLong) / 5.5);
-        const desiredYawRate = (vLong / wheelbase) * Math.tan(this.steerAngle) * lowSpeedTurn;
+        const lowSpeedTurn = Math.min(1, Math.abs(vLong) / 4.2);
+        // Subtle trail-braking / lift-off rotation boost helps car point eagerly into tight apexes!
+        const turnInAssist = (throttle < 0.25 && vLong > 15) ? 1.10 : 1.0;
+        const desiredYawRate = (vLong / wheelbase) * Math.tan(this.steerAngle) * lowSpeedTurn * turnInAssist;
 
-        // Lateral G demand vs tire lateral grip limit
         const latAccelDemand = Math.abs(vLong * desiredYawRate);
-        const maxLatAccel = 27.5 * surfaceGrip * aeroGripBoost;
-        const overLimit = Math.max(0, (latAccelDemand - maxLatAccel) / Math.max(8, maxLatAccel));
-        // Throttle-induced rear wheelspin in low gears / wet tarmac
-        const wheelSpinOversteer = (throttle > 0.72 && this.gear <= 3 && Math.abs(this.steerAngle) > 0.08)
-          ? (isWet ? 0.55 : 0.22) * throttle * (4 - this.gear) * 0.35
+        const maxLatAccel = 42.0 * surfaceGrip * aeroGripBoost;
+        const overLimit = Math.max(0, (latAccelDemand - maxLatAccel) / Math.max(12, maxLatAccel));
+
+        // Controlled, playful wet/low-gear rear slip that NEVER snap-spins out!
+        const gentlePowerSlip = (throttle > 0.8 && this.gear <= 2 && Math.abs(this.steerAngle) > 0.14 && isWet)
+          ? 0.22 * throttle
           : 0;
 
-        const gripRetention = THREE.MathUtils.clamp(1.0 - overLimit * 0.52 - wheelSpinOversteer * 0.35, 0.28, 1.0);
-        this.yawRate = THREE.MathUtils.lerp(this.yawRate, desiredYawRate * (1.0 + wheelSpinOversteer * 0.38), Math.min(1, (9.5 * surfaceGrip) * dt));
+        const clampedYawRate = Math.sign(desiredYawRate) * Math.min(Math.abs(desiredYawRate), (maxLatAccel * 1.12) / Math.max(6, Math.abs(vLong)));
+        this.yawRate = THREE.MathUtils.lerp(this.yawRate, clampedYawRate, Math.min(1, (14.5 * surfaceGrip) * dt));
         this.yaw += this.yawRate * dt;
 
-        // Lateral velocity builds subtle drift slip angle when pushed past grip limit, damped by tire cornering stiffness
-        vLat += (-this.yawRate * vLong * (1.0 - gripRetention) * 0.42) * dt;
-        const latDamp = Math.exp(-(11.5 * surfaceGrip * gripRetention) * dt);
-        vLat *= latDamp;
+        // Strong lateral tire cornering stiffness keeps car planted & forgiving
+        vLat += (-this.yawRate * vLong * Math.min(0.28, overLimit * 0.22 + gentlePowerSlip * 0.25)) * dt;
+        vLat *= Math.exp(-(18.0 * surfaceGrip) * dt);
 
-        this.slipAngle = Math.atan2(vLat, Math.max(4, Math.abs(vLong)));
-        const brakeLockSlip = (brake > 0.75 && vLong > 22) ? (brake - 0.75) * 1.4 * (isWet ? 1.3 : 0.85) : 0;
-        this.slipRatio = THREE.MathUtils.clamp(Math.abs(this.slipAngle) * 3.4 + overLimit * 0.85 + wheelSpinOversteer + brakeLockSlip, 0, 1.2);
+        this.slipAngle = Math.atan2(vLat, Math.max(5, Math.abs(vLong)));
+        const brakeSlip = (brake > 0.82 && vLong > 28) ? (brake - 0.82) * 1.2 * (isWet ? 1.25 : 0.75) : 0;
+        this.slipRatio = THREE.MathUtils.clamp(Math.abs(this.slipAngle) * 3.2 + overLimit * 0.75 + gentlePowerSlip + brakeSlip, 0, 1.1);
 
-        // Reconstruct world XZ velocity with newly updated yaw
+        // Gently scrub minor excess speed only if cornering way beyond physical limit (keeps car on line instead of understeering into walls!)
+        if (overLimit > 0.15 && vLong > 24) {
+          vLong -= Math.min(9.0, overLimit * 8.5) * dt;
+        }
+
         const nFwdX = Math.sin(this.yaw);
         const nFwdZ = Math.cos(this.yaw);
         const nRightX = Math.cos(this.yaw);
@@ -3888,66 +4315,64 @@
         this.pos.x += this.velX * dt;
         this.pos.z += this.velZ * dt;
 
-        // Barrier Collision & Elastic Glancing Deflection (keeps car cleanly inside circuit walls)
+        // Barrier Collision & Forgiving Glancing Alignment
         const postSample = this.circuit.findClosestTrackSample(this.pos, this.trackSampleIdx);
         this.trackSampleIdx = postSample.idx;
         const pf = postSample.frame;
-        const maxBarrierLat = this.circuit.BARRIER_DIST - 1.18;
+        const maxBarrierLat = this.circuit.BARRIER_DIST - 1.22;
         if (Math.abs(postSample.lateral) > maxBarrierLat) {
           const sign = Math.sign(postSample.lateral);
           const clampedLat = sign * maxBarrierLat;
           this.pos.x = pf.p.x + pf.right.x * clampedLat;
           this.pos.z = pf.p.z + pf.right.z * clampedLat;
 
-          // Align yaw gently toward track tangent & scrub impact speed
           const trackYaw = Math.atan2(pf.tan.x, pf.tan.z);
           let yawDiff = trackYaw - this.yaw;
           while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
           while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
-          this.yaw += yawDiff * 0.42;
-          vLong *= 0.78;
+          this.yaw += yawDiff * 0.55;
+          vLong *= 0.85;
           this.velX = Math.sin(this.yaw) * vLong;
           this.velZ = Math.cos(this.yaw) * vLong;
           this.sparkImpact = 0.25;
         }
         this.pos.y = pf.p.y;
 
-        // Weight Transfer (Pitch: nose dive on braking, rear squat on throttle) & Cornering Body Roll
-        const targetPitch = THREE.MathUtils.clamp(-netLongAccel * 0.00115, -0.028, 0.038); // +pitch tilts nose down
+        // Weight Transfer (Pitch squat on acceleration + crisp gear-shift pitch kick, dive on braking) & Smooth Roll
+        const shiftPitchKick = (this.shiftCutTimer > 0 ? 0.008 : (this.shiftSurgeTimer > 0 ? -0.014 : 0));
+        const targetPitch = THREE.MathUtils.clamp(-this.longAccel * 0.00095 + shiftPitchKick, -0.030, 0.034);
         const latG = (vLong * this.yawRate) / 9.81;
-        const targetRoll = THREE.MathUtils.clamp(latG * 0.011, -0.042, 0.042);
-        this.pitch = THREE.MathUtils.lerp(this.pitch, targetPitch, 11 * dt);
-        this.roll = THREE.MathUtils.lerp(this.roll, targetRoll, 10 * dt);
+        const targetRoll = THREE.MathUtils.clamp(latG * 0.0085, -0.036, 0.036);
+        this.pitch = THREE.MathUtils.lerp(this.pitch, targetPitch, Math.min(1, 12 * dt));
+        this.roll = THREE.MathUtils.lerp(this.roll, targetRoll, Math.min(1, 11 * dt));
 
-        // Kerb & Gravel High-Frequency Suspension Vibration
-        if (this.onKerb && this.absSpeed > 3) {
-          this.heave = Math.sin(performance.now() * 0.075) * 0.014 * Math.min(1, this.absSpeed / 35);
-        } else if (this.onOffTrack && this.absSpeed > 3) {
-          this.heave = (Math.random() - 0.5) * 0.018 * Math.min(1, this.absSpeed / 30);
+        // Smooth Sinusoidal Kerb Suspension Feedback (NO random per-frame white-noise camera jitter!)
+        if (this.onKerb && this.absSpeed > 4) {
+          const targetHeave = Math.sin(performance.now() * 0.055) * 0.008 * Math.min(1, this.absSpeed / 35);
+          this.heave = THREE.MathUtils.lerp(this.heave, targetHeave, Math.min(1, 22 * dt));
         } else {
-          this.heave = THREE.MathUtils.lerp(this.heave, 0, 15 * dt);
+          this.heave = THREE.MathUtils.lerp(this.heave, 0, Math.min(1, 16 * dt));
         }
 
-        // Brake Disc Thermal Glow ("Fren diskleri hız arttıkça / frenlemede hafif kızarsın")
-        if (brake > 0.1 && this.absSpeed > 15) {
-          this.brakeTemp = Math.min(1.0, this.brakeTemp + brake * (this.absSpeed / 70) * 1.65 * dt);
+        // Brake Disc Thermal Glow
+        if (brake > 0.1 && this.absSpeed > 14) {
+          this.brakeTemp = Math.min(1.0, this.brakeTemp + brake * (this.absSpeed / 65) * 1.85 * dt);
         } else {
-          const airflowCool = 0.25 + (this.absSpeed / 80) * 0.55;
+          const airflowCool = 0.26 + (this.absSpeed / 80) * 0.58;
           this.brakeTemp = Math.max(0.0, this.brakeTemp - airflowCool * dt);
         }
-        this.car.materials.brakeDiscMat.emissiveIntensity = Math.pow(this.brakeTemp, 1.35) * 3.4;
+        this.car.materials.brakeDiscMat.emissiveIntensity = Math.pow(this.brakeTemp, 1.3) * 3.6;
 
-        // Rear FIA Brake & Wet Rain Hazard Light ("Arka fren lambası ve yağmurda sis farı parlasın")
+        // Rear FIA Brake & Wet Rain Light
         this.rainBlinkTimer += dt;
-        const rainFlash = isWet ? (Math.sin(this.rainBlinkTimer * Math.PI * 8) > 0 ? 3.8 : 0.25) : 0.15;
-        this.car.materials.rearLedMat.emissiveIntensity = brake > 0.1 ? 4.5 : rainFlash;
+        const rainFlash = isWet ? (Math.sin(this.rainBlinkTimer * Math.PI * 8) > 0 ? 3.8 : 0.25) : 0.18;
+        this.car.materials.rearLedMat.emissiveIntensity = brake > 0.1 ? 4.8 : rainFlash;
 
-        // Lap Timing & Progress Calculation
+        // Lap Timing & Progress
         this.lapTime += dt;
         const relT = (postSample.t - this.circuit.START_T + 1) % 1;
         if (relT > 0.42 && relT < 0.62) this.crossedHalfway = true;
         if (this.crossedHalfway && relT < 0.12 && this.trackProgress > 0.85) {
-          // Completed a valid lap!
           if (this.lapTime > 18 && (this.bestLap === null || this.lapTime < this.bestLap)) {
             this.bestLap = this.lapTime;
             showToast('EN İYİ TUR: ' + formatLapTime(this.bestLap));
@@ -3959,9 +4384,8 @@
         this.trackProgress = relT;
         this.totalProgress = (this.lap - 1) + relT;
 
-        // Spawn Visual Effects (Water Spray, Tire Smoke & Skid Marks, Titanium Sparks, Exhaust Heat Shimmer)
         this.emitVFX(dt, isWet, brake, vfx, pScale, pf.normal);
-        this.syncTransforms(dt, isWet);
+        this.syncTransforms(dt);
       }
 
       emitVFX(dt, isWet, brake, vfx, pScale, groundNormal) {
@@ -3970,9 +4394,9 @@
         const fwdX = Math.sin(this.yaw), fwdZ = Math.cos(this.yaw);
         const rightX = Math.cos(this.yaw), rightZ = -Math.sin(this.yaw);
 
-        // 1. Wet Mode Rooster-Tail Water Spray & Mist behind all 4 open tires
-        if (isWet && spd > 10 && Math.random() < pScale * Math.min(1, spd / 35)) {
-          for (const wx of [-0.82, 0.82]) {
+        // 1. Wet Mode Rooster-Tail Water Spray & Mist
+        if (isWet && spd > 10 && Math.random() < pScale * Math.min(1, spd / 34)) {
+          for (const wx of [-0.85, 0.85]) {
             const wz = Math.random() > 0.35 ? -1.65 : 1.35;
             const px = this.pos.x + rightX * wx + fwdX * wz;
             const pz = this.pos.z + rightZ * wx + fwdZ * wz;
@@ -3985,20 +4409,20 @@
               vz: -fwdZ * spd * 0.22 + (Math.random() - 0.5) * 2.4,
               life: 0.42 + Math.random() * 0.32,
               s0: 0.45,
-              s1: 2.4 + (spd / 85) * 1.8,
+              s1: 2.5 + (spd / 85) * 1.8,
               a0: 0.22 * Math.min(1, spd / 55),
               r: 0.78, g: 0.84, b: 0.90
             });
           }
         }
 
-        // 2. Dry Mode Tire Skid Marks & Braking/Drift Smoke
-        if (!isWet && this.slipRatio > 0.36 && spd > 8 && !this.onOffTrack) {
-          for (const wx of [-0.82, 0.82]) {
-            const px = this.pos.x + rightX * wx - fwdX * 1.52;
-            const pz = this.pos.z + rightZ * wx - fwdZ * 1.52;
+        // 2. Dry Mode Tire Skid Marks & Smoke
+        if (!isWet && this.slipRatio > 0.34 && spd > 8 && !this.onOffTrack) {
+          for (const wx of [-0.85, 0.85]) {
+            const px = this.pos.x + rightX * wx - fwdX * 1.54;
+            const pz = this.pos.z + rightZ * wx - fwdZ * 1.54;
             vfx.addSkidMark(new THREE.Vector3(px, this.pos.y, pz), this.yaw, groundNormal);
-            if (this.slipRatio > 0.48 && Math.random() < pScale * 0.65) {
+            if (this.slipRatio > 0.46 && Math.random() < pScale * 0.65) {
               vfx.spawnSoftParticle({
                 x: px, y: this.pos.y + 0.18, z: pz,
                 vx: (Math.random() - 0.5) * 1.8,
@@ -4013,14 +4437,15 @@
           }
         }
 
-        // 3. Titanium Floor Plank Sparks (under heavy high-speed aero compression braking, kerbs, or wall scrape!)
+        // 3. Titanium Floor Plank Sparks (under heavy braking, kerbs, upshift squat at 240+ km/h, or wall scrape!)
         if (this.sparkImpact > 0) this.sparkImpact -= dt;
-        const bottomingSparks = (brake > 0.6 && spd > 46) || (this.onKerb && spd > 34) || this.sparkImpact > 0;
-        if (bottomingSparks && Math.random() < (0.45 + pScale * 0.55)) {
+        const shiftSparks = this.shiftSurgeTimer > 0.08 && spd > 58;
+        const bottomingSparks = (brake > 0.6 && spd > 44) || (this.onKerb && spd > 32) || shiftSparks || this.sparkImpact > 0;
+        if (bottomingSparks && Math.random() < (0.48 + pScale * 0.52)) {
           const count = Math.ceil(2 * pScale + 1);
           for (let k = 0; k < count; k++) {
-            const sx = this.pos.x - fwdX * 1.2 + (Math.random() - 0.5) * 0.5;
-            const sz = this.pos.z - fwdZ * 1.2 + (Math.random() - 0.5) * 0.5;
+            const sx = this.pos.x - fwdX * 1.25 + (Math.random() - 0.5) * 0.52;
+            const sz = this.pos.z - fwdZ * 1.25 + (Math.random() - 0.5) * 0.52;
             vfx.spawnSpark(
               sx, this.pos.y + 0.08, sz,
               this.velX * 0.35 + (Math.random() - 0.5) * 6.5,
@@ -4030,51 +4455,67 @@
           }
         }
 
-        // 4. Exhaust Heat Shimmer / Afterburner Plume ("Egzozdan hafif ısı titreşimi")
-        if (spd > 4 && Math.random() < 0.35 * pScale) {
-          const exX = this.pos.x - fwdX * 2.25;
-          const exZ = this.pos.z - fwdZ * 2.25;
-          const isShiftFlame = this.shiftCutTimer > 0.02 && spd > 28;
+        // 4. Exhaust Afterburner Shift Flame Pop & Heat Shimmer
+        const isShiftFlame = (this.shiftCutTimer > 0.005 || this.downshiftBlipTimer > 0.04) && spd > 18;
+        if (isShiftFlame || (spd > 4 && Math.random() < 0.35 * pScale)) {
+          const exX = this.pos.x - fwdX * 2.28;
+          const exZ = this.pos.z - fwdZ * 2.28;
           vfx.spawnSoftParticle({
-            x: exX, y: this.pos.y + 0.35, z: exZ,
-            vx: -fwdX * 3.5 + (Math.random() - 0.5) * 0.8,
-            vy: 0.45 + Math.random() * 0.4,
-            vz: -fwdZ * 3.5 + (Math.random() - 0.5) * 0.8,
-            life: isShiftFlame ? 0.11 : 0.24,
-            s0: isShiftFlame ? 0.28 : 0.22,
-            s1: isShiftFlame ? 0.55 : 0.68,
-            a0: isShiftFlame ? 0.55 : 0.07,
+            x: exX, y: this.pos.y + 0.34, z: exZ,
+            vx: -fwdX * (isShiftFlame ? 6.5 : 3.5) + (Math.random() - 0.5) * 0.6,
+            vy: 0.35 + Math.random() * 0.35,
+            vz: -fwdZ * (isShiftFlame ? 6.5 : 3.5) + (Math.random() - 0.5) * 0.6,
+            life: isShiftFlame ? 0.09 : 0.22,
+            s0: isShiftFlame ? 0.34 : 0.22,
+            s1: isShiftFlame ? 0.72 : 0.65,
+            a0: isShiftFlame ? 0.78 : 0.07,
             r: isShiftFlame ? 1.0 : 0.95,
-            g: isShiftFlame ? 0.58 : 0.88,
-            b: isShiftFlame ? 0.22 : 0.82
+            g: isShiftFlame ? 0.56 : 0.88,
+            b: isShiftFlame ? 0.18 : 0.82
           });
         }
       }
 
-      syncTransforms(dt, isWet) {
+      syncTransforms(dt) {
         this.car.root.position.copy(this.pos);
-        // Align car subtly with track longitudinal slope!
         const f = this.trackSampleIdx !== null ? this.circuit.frames[this.trackSampleIdx] : null;
         const trackSlope = f ? -Math.asin(THREE.MathUtils.clamp(f.tan.y, -0.25, 0.25)) : 0;
 
         this.car.root.rotation.set(0, this.yaw, 0, 'YXZ');
         this.car.root.rotateX(trackSlope);
 
-        // Apply suspension pitch, cornering roll, and kerb heave to sprung bodyGroup
         this.car.bodyGroup.position.y = this.heave;
         this.car.bodyGroup.rotation.x = this.pitch;
         this.car.bodyGroup.rotation.z = this.roll;
 
-        // Rotate cockpit steering wheel & front steering knuckles + spin all 4 wheels
-        this.car.steerWheelGroup.rotation.z = -this.steerAngle * 2.4;
+        // Rotate cockpit butterfly steering wheel & illuminate its 9 physical 3D Shift LEDs!
+        this.car.steerWheelGroup.rotation.z = -this.steerAngle * 2.3;
+        if (this.car.steerLedMats && this.car.steerLedMats.length === 9) {
+          const rpmFrac = THREE.MathUtils.clamp((this.rpm - 6200) / 7000, 0, 1);
+          const lit = Math.round(rpmFrac * 9);
+          const blink = this.rpm > 13000 && (Math.floor(performance.now() / 55) % 2 === 0);
+          for (let i = 0; i < 9; i++) {
+            if (blink) {
+              this.car.steerLedMats[i].color.setHex(0x38bdf8);
+            } else if (i < lit) {
+              this.car.steerLedMats[i].color.setHex(i < 3 ? 0x22c55e : (i < 6 ? 0xef4444 : 0x38bdf8));
+            } else {
+              this.car.steerLedMats[i].color.setHex(0x1b202b);
+            }
+          }
+        }
+
         for (const w of this.car.wheels) {
           if (w.front) w.steerPivot.rotation.y = this.steerAngle;
           w.spinGroup.rotation.x += (this.speed * dt) / w.radius;
         }
+
+        // CRITICAL: Update world matrices immediately on this frame so Cockpit & Hood cameras have ZERO 1-frame lag jitter!
+        this.car.root.updateMatrixWorld(true);
       }
     }
 
-    // AI Rival Formula 1 Cars (gives live multi-car grid, standing start race, overtakes, and real "SIRA 1/6"!)
+    // AI Rival Formula 1 Cars
     class AIRivalController {
       constructor(carObj, circuit, slotIdx, paceFactor, lanePref) {
         this.car = carObj;
@@ -4094,19 +4535,18 @@
 
       resetToGrid() {
         this.t = (this.circuit.START_T - 0.008 - this.slotIdx * 0.006 + 1) % 1;
-        this.lateral = (this.slotIdx % 2 === 0 ? -1 : 1) * 2.1;
+        this.lateral = (this.slotIdx % 2 === 0 ? -1 : 1) * 2.3;
         this.speed = 0;
         this.lap = 1;
         this.totalProgress = -this.slotIdx * 0.006;
-        this.updateTransform(0.016, false);
+        this.updateTransform(0.016);
       }
 
       update(dt, isWet, canMove, playerPos, vfx, pScale) {
         if (!canMove) {
-          this.updateTransform(dt, isWet);
+          this.updateTransform(dt);
           return;
         }
-        // Look ahead along spline for braking into sharp corners & chicane
         const idxNow = Math.floor(this.t * this.circuit.SAMPLES) % this.circuit.SAMPLES;
         const idxAhead1 = (idxNow + 16) % this.circuit.SAMPLES;
         const idxAhead2 = (idxNow + 34) % this.circuit.SAMPLES;
@@ -4116,18 +4556,16 @@
           Math.abs(this.circuit.frames[idxAhead2].signedCurv) * 0.95
         );
 
-        const wetFactor = isWet ? 0.85 : 1.0;
-        // Corner speed modulation: ~84 m/s on straights, ~33 m/s through sharp T1 hairpin & chicane
-        const cornerTarget = THREE.MathUtils.clamp(85 - maxCurv * 1450, 31, 84) * this.paceFactor * wetFactor;
-        const accel = this.speed < cornerTarget ? 18.5 : -27.0;
+        const wetFactor = isWet ? 0.86 : 1.0;
+        const cornerTarget = THREE.MathUtils.clamp(86 - maxCurv * 1380, 33, 85) * this.paceFactor * wetFactor;
+        const accel = this.speed < cornerTarget ? 21.0 : -28.5;
         const isBraking = accel < -8;
         this.speed = Math.max(0, this.speed + accel * dt);
 
-        // Smooth racing line apex shift toward inside of corners
         const curvNow = this.circuit.frames[idxNow].signedCurv;
         const targetLane = Math.abs(curvNow) > 0.01
-          ? THREE.MathUtils.clamp(Math.sign(curvNow) * 2.8, -3.4, 3.4)
-          : this.lanePref;
+          ? THREE.MathUtils.clamp(Math.sign(curvNow) * 3.4, -4.2, 4.2)
+          : this.lanePref * 1.25;
         this.lateral = THREE.MathUtils.lerp(this.lateral, targetLane, 2.2 * dt);
 
         const prevRel = (this.t - this.circuit.START_T + 1) % 1;
@@ -4137,13 +4575,12 @@
         if (prevRel > 0.85 && newRel < 0.15) this.lap++;
         this.totalProgress = (this.lap - 1) + newRel;
 
-        // Brake glow & wet rain LED + spray when close to player
         this.car.materials.brakeDiscMat.emissiveIntensity = isBraking ? 2.4 : 0.0;
         this.rainTimer += dt;
         const rainFlash = isWet ? (Math.sin(this.rainTimer * Math.PI * 8) > 0 ? 3.5 : 0.2) : 0.15;
         this.car.materials.rearLedMat.emissiveIntensity = isBraking ? 4.0 : rainFlash;
 
-        this.updateTransform(dt, isWet);
+        this.updateTransform(dt);
 
         if (isWet && vfx && this.speed > 18 && this.pos.distanceToSquared(playerPos) < 95 * 95 && Math.random() < 0.45 * pScale) {
           vfx.spawnSoftParticle({
@@ -4160,7 +4597,7 @@
         }
       }
 
-      updateTransform(dt, isWet) {
+      updateTransform(dt) {
         const pt = this.circuit.curve.getPointAt(this.t);
         const tan = this.circuit.curve.getTangentAt(this.t).normalize();
         const right = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize();
@@ -4175,49 +4612,54 @@
         for (const w of this.car.wheels) {
           w.spinGroup.rotation.x += (this.speed * dt) / w.radius;
         }
+        this.car.root.updateMatrixWorld(true);
       }
     }
 
-    // Dynamic Reactive Racing Camera (Chase, Hood/Nose, Cockpit)
+    // Dynamic Reactive Racing Camera (Speed-Expanding Chase Cam, TV Pod Hood Cam & Crystal-Clear Zero-Jitter Cockpit Cam)
     class ReactiveRaceCamera {
       constructor(camera) {
         this.camera = camera;
         this.smoothYaw = 0;
-        this.smoothDist = 5.4;
+        this.smoothDist = 4.55;
         this.smoothRoll = 0;
-        this.prevSpeed = 0;
+        this.smoothGOffset = 0;
+        this.smoothSteerLook = 0;
         this.initialized = false;
       }
 
       update(dt, player, mode) {
         const spd = player.absSpeed;
-        const speedNorm = THREE.MathUtils.clamp(spd / 88, 0, 1);
-        const accel = (spd - this.prevSpeed) / Math.max(0.004, dt);
-        this.prevSpeed = spd;
+        const speedNorm = THREE.MathUtils.clamp(spd / 92, 0, 1);
+        const speedCurve = Math.pow(speedNorm, 0.85);
 
-        // Toggle driver helmet visibility so cockpit camera isn't blocked from inside!
+        // Hide driver helmet & central Halo bar ONLY in Cockpit view for 100% unobstructed road sight!
         if (player.car.root.userData.helmetGroup) {
           player.car.root.userData.helmetGroup.visible = (mode !== 2);
         }
+        if (player.car.root.userData.haloPillarMesh) {
+          player.car.root.userData.haloPillarMesh.visible = (mode !== 2);
+        }
 
-        // Dynamic FOV widening with speed
-        const baseFov = mode === 0 ? 58 : (mode === 1 ? 62 : 66);
-        const targetFov = baseFov + speedNorm * (mode === 0 ? 16 : 11);
-        this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 7 * dt);
+        // Smooth longitudinal G-force & gear-shift kick impulse (makes acceleration & every shift physically felt!)
+        const targetG = THREE.MathUtils.clamp(player.longAccel * 0.014, -0.28, 0.36) + player.shiftKick * 0.32;
+        this.smoothGOffset = THREE.MathUtils.lerp(this.smoothGOffset, targetG, Math.min(1, 10.5 * dt));
+
+        // Wide Dynamic FOV Opening with Speed + Gear-Shift FOV Punch!
+        const baseFov = mode === 0 ? 52 : (mode === 1 ? 58 : 62);
+        const speedFovSpan = mode === 0 ? 31 : (mode === 1 ? 21 : 19);
+        const shiftFovKick = Math.max(0, player.shiftKick) * 3.2;
+        const targetFov = baseFov + speedCurve * speedFovSpan + shiftFovKick;
+        this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, Math.min(1, 8.5 * dt));
         this.camera.updateProjectionMatrix();
 
-        // Subtle high-speed aero micro-shake + kerb vibration
-        const shakeAmp = (speedNorm * speedNorm * 0.011) + (player.onKerb ? 0.018 * Math.min(1, spd / 30) : 0) + (player.onOffTrack ? 0.022 : 0);
-        const t = performance.now() * 0.045;
-        const shakeX = Math.sin(t * 1.7) * shakeAmp;
-        const shakeY = Math.cos(t * 2.3) * shakeAmp;
-
-        // Cornering camera lean / horizon roll
-        const targetCamRoll = THREE.MathUtils.clamp(-player.yawRate * (spd / 45) * 0.032, -0.055, 0.055);
-        this.smoothRoll = THREE.MathUtils.lerp(this.smoothRoll, targetCamRoll, 7.5 * dt);
+        // Gimbal-free cornering horizon roll (applied via local rotateZ after lookAt!)
+        const targetCamRoll = THREE.MathUtils.clamp(-player.yawRate * (spd / 48) * 0.028, -0.048, 0.048);
+        this.smoothRoll = THREE.MathUtils.lerp(this.smoothRoll, targetCamRoll, Math.min(1, 8.5 * dt));
+        this.smoothSteerLook = THREE.MathUtils.lerp(this.smoothSteerLook, player.steerAngle, Math.min(1, 9.0 * dt));
 
         if (mode === 0) {
-          // 0: ARKADAN TAKİP (Chase Cam — spring-damped yaw lag, pulls back on acceleration, leans into corners)
+          // 0: ARKADAN TAKİP (Heroic Close-Up at Low Speed -> Wide Aerodynamic Pullback at 340 km/h!)
           if (!this.initialized) {
             this.smoothYaw = player.yaw;
             this.initialized = true;
@@ -4225,51 +4667,55 @@
           let dYaw = player.yaw - this.smoothYaw;
           while (dYaw > Math.PI) dYaw -= Math.PI * 2;
           while (dYaw < -Math.PI) dYaw += Math.PI * 2;
-          this.smoothYaw += dYaw * Math.min(1, 7.8 * dt);
+          this.smoothYaw += dYaw * Math.min(1, 9.2 * dt);
 
-          const pullBack = THREE.MathUtils.clamp(accel * 0.018, -0.32, 0.48) + speedNorm * 0.55;
-          this.smoothDist = THREE.MathUtils.lerp(this.smoothDist, 5.25 + pullBack, 6.5 * dt);
+          const targetDist = 4.48 + speedCurve * 1.45 + this.smoothGOffset * 0.95;
+          this.smoothDist = THREE.MathUtils.lerp(this.smoothDist, targetDist, Math.min(1, 8.5 * dt));
 
-          const camX = player.pos.x - Math.sin(this.smoothYaw) * this.smoothDist + shakeX;
-          const camZ = player.pos.z - Math.cos(this.smoothYaw) * this.smoothDist + shakeX;
-          const camY = player.pos.y + 1.56 + speedNorm * 0.12 + shakeY;
+          const camX = player.pos.x - Math.sin(this.smoothYaw) * this.smoothDist;
+          const camZ = player.pos.z - Math.cos(this.smoothYaw) * this.smoothDist;
+          const camY = player.pos.y + 1.38 + speedCurve * 0.14;
 
           this.camera.position.set(camX, camY, camZ);
-          const lookTarget = new THREE.Vector3(
-            player.pos.x + Math.sin(player.yaw) * 4.5,
-            player.pos.y + 0.72 - player.pitch * 1.4,
-            player.pos.z + Math.cos(player.yaw) * 4.5
+          this.camera.up.set(0, 1, 0);
+          this.camera.lookAt(
+            player.pos.x + Math.sin(player.yaw) * (4.8 + speedCurve * 3.0),
+            player.pos.y + 0.66 - player.pitch * 0.9,
+            player.pos.z + Math.cos(player.yaw) * (4.8 + speedCurve * 3.0)
           );
-          this.camera.up.set(Math.sin(this.smoothRoll), Math.cos(this.smoothRoll), 0);
-          this.camera.lookAt(lookTarget);
+          this.camera.rotateZ(this.smoothRoll);
         } else if (mode === 1) {
-          // 1: KAPUT ÜSTÜ (Onboard Nose / Front Cowling View showing front wing, nose & open front tires!)
-          const localEye = new THREE.Vector3(shakeX * 0.4, 0.74 + shakeY * 0.4, 0.52);
+          // 1: KAPUT / TV-POD (Broadcast Onboard Nose View — rock-solid, zero jitter, clear view of front wing & tires!)
+          const localEye = new THREE.Vector3(0, 0.80, 0.36 - this.smoothGOffset * 0.14);
           localEye.applyMatrix4(player.car.bodyGroup.matrixWorld);
-          const localLook = new THREE.Vector3(0, 0.52, 18.0);
+          const localLook = new THREE.Vector3(this.smoothSteerLook * 3.5, 0.48, 24.0);
           localLook.applyMatrix4(player.car.bodyGroup.matrixWorld);
 
           this.camera.position.copy(localEye);
-          this.camera.up.set(Math.sin(this.smoothRoll * 0.6), Math.cos(this.smoothRoll * 0.6), 0);
+          this.camera.up.set(0, 1, 0);
           this.camera.lookAt(localLook);
+          this.camera.rotateZ(this.smoothRoll * 0.55);
         } else {
-          // 2: KOKPİT (Driver Eye View behind Steering Wheel, Halo & Aero Visor!)
-          const localEye = new THREE.Vector3(shakeX * 0.35, 0.675 + shakeY * 0.35, -0.04);
-          localEye.applyMatrix4(player.car.bodyGroup.matrixWorld);
-          const localLook = new THREE.Vector3(-player.steerAngle * 2.2, 0.58, 16.0);
-          localLook.applyMatrix4(player.car.bodyGroup.matrixWorld);
+          // 2: KOKPİT (Panoramic Driver Helmet Eye View — zero jitter, clear road ahead, butterfly wheel & turning tires visible!)
+          // Anchored to car.root for ultra-stable horizon while steering wheel & nose pitch naturally beneath!
+          const localEye = new THREE.Vector3(0, 0.775 + player.heave * 0.25, 0.02 - this.smoothGOffset * 0.12);
+          localEye.applyMatrix4(player.car.root.matrixWorld);
+          // Apex-tracking driver gaze looks smoothly into corners and down toward the road ahead
+          const localLook = new THREE.Vector3(this.smoothSteerLook * 5.2, 0.52 - player.pitch * 1.2, 24.0);
+          localLook.applyMatrix4(player.car.root.matrixWorld);
 
           this.camera.position.copy(localEye);
-          this.camera.up.set(Math.sin(this.smoothRoll * 0.8), Math.cos(this.smoothRoll * 0.8), 0);
+          this.camera.up.set(0, 1, 0);
           this.camera.lookAt(localLook);
+          this.camera.rotateZ(this.smoothRoll * 0.65);
         }
       }
     }
 
     // =========================================================================
-    // 8. PROCEDURAL WEB AUDIO API FORMULA 1 SOUND ENGINE
-    //    (Multi-Harmonic F1 Screamer Engine, Gearshift Cut/Pop, Tire Squeal,
-    //     High-Speed Aero Wind, Serrated Kerb Rumble, Wet Water Spray Hiss)
+    // 8. PROCEDURAL WEB AUDIO API FORMULA 1 V6-TURBO HYBRID SOUND ENGINE
+    //    (Multi-Harmonic Exhaust + MGU-H Turbo Whine + Pneumatic Shift Thump/Bark
+    //     + Downshift Auto-Blip + Aero Wind + Tire Screech + Kerb + Wet Spray)
     // =========================================================================
     class ProceduralF1Audio {
       constructor() {
@@ -4288,31 +4734,29 @@
         this.ctx = new AudioCtx();
 
         this.master = this.ctx.createGain();
-        this.master.gain.value = this.muted ? 0 : 0.42;
+        this.master.gain.value = this.muted ? 0 : 0.45;
         this.master.connect(this.ctx.destination);
 
-        // Shared 2-second White Noise Buffer for Wind, Tire Screech, Kerb & Wet Spray
         const bufSize = this.ctx.sampleRate * 2;
         const noiseBuf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
         const data = noiseBuf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
         this.noiseBuf = noiseBuf;
 
-        // 1. Formula 1 V6-Hybrid / High-Revving Exhaust Synthesis
+        // 1. Formula 1 V6-Hybrid Multi-Harmonic Exhaust Synthesis
         this.engGain = this.ctx.createGain();
         this.engGain.gain.value = 0.0;
 
         this.engFilter = this.ctx.createBiquadFilter();
         this.engFilter.type = 'lowpass';
-        this.engFilter.frequency.value = 900;
-        this.engFilter.Q.value = 2.6;
+        this.engFilter.frequency.value = 950;
+        this.engFilter.Q.value = 2.8;
 
-        // Soft tube saturation waveshaper for authentic metallic F1 exhaust rasp!
         const shaper = this.ctx.createWaveShaper();
         const curve = new Float32Array(256);
         for (let i = 0; i < 256; i++) {
           const x = (i / 128) - 1;
-          curve[i] = Math.tanh(x * 2.8);
+          curve[i] = Math.tanh(x * 3.0);
         }
         shaper.curve = curve;
 
@@ -4323,9 +4767,9 @@
         this.osc3 = this.ctx.createOscillator();
         this.osc3.type = 'sawtooth';
 
-        const g1 = this.ctx.createGain(); g1.gain.value = 0.45;
-        const g2 = this.ctx.createGain(); g2.gain.value = 0.35;
-        const g3 = this.ctx.createGain(); g3.gain.value = 0.22;
+        const g1 = this.ctx.createGain(); g1.gain.value = 0.46;
+        const g2 = this.ctx.createGain(); g2.gain.value = 0.36;
+        const g3 = this.ctx.createGain(); g3.gain.value = 0.24;
 
         this.osc1.connect(g1); g1.connect(shaper);
         this.osc2.connect(g2); g2.connect(shaper);
@@ -4337,6 +4781,16 @@
         this.osc1.start();
         this.osc2.start();
         this.osc3.start();
+
+        // 1b. MGU-H / Turbocharger High-Pitched Turbine Whine (accentuates acceleration & RPM climb!)
+        this.turboOsc = this.ctx.createOscillator();
+        this.turboOsc.type = 'sine';
+        this.turboOsc.frequency.value = 1800;
+        this.turboGain = this.ctx.createGain();
+        this.turboGain.gain.value = 0.0;
+        this.turboOsc.connect(this.turboGain);
+        this.turboGain.connect(this.master);
+        this.turboOsc.start();
 
         const makeLoopedNoise = (filterType, freq, q) => {
           const src = this.ctx.createBufferSource();
@@ -4355,14 +4809,10 @@
           return { src, flt, gn };
         };
 
-        // 2. Aerodynamic High-Speed Wind Rush
-        this.wind = makeLoopedNoise('bandpass', 520, 0.7);
-        // 3. Tire Slip Squeal (bandpass screech + resonant pitch)
+        this.wind = makeLoopedNoise('bandpass', 540, 0.75);
         this.tire = makeLoopedNoise('bandpass', 1650, 7.5);
-        // 4. Wet Tarmac Water Spray Hiss
         this.spray = makeLoopedNoise('highpass', 2400, 0.8);
 
-        // 5. Serrated Kerb Rumble Oscillator
         this.kerbOsc = this.ctx.createOscillator();
         this.kerbOsc.type = 'sawtooth';
         this.kerbOsc.frequency.value = 48;
@@ -4382,7 +4832,7 @@
       setEnabled(enabled) {
         this.muted = !enabled;
         if (this.ready && this.master) {
-          this.master.gain.setTargetAtTime(this.muted ? 0 : 0.42, this.ctx.currentTime, 0.05);
+          this.master.gain.setTargetAtTime(this.muted ? 0 : 0.45, this.ctx.currentTime, 0.05);
         }
       }
 
@@ -4404,25 +4854,46 @@
       triggerShift(isUpshift) {
         if (!this.ready || this.muted) return;
         const now = this.ctx.currentTime;
-        // Brief ignition cut & exhaust pop burst
-        this.engGain.gain.cancelScheduledValues(now);
-        this.engGain.gain.setValueAtTime(0.04, now);
-        this.engGain.gain.linearRampToValueAtTime(0.26, now + 0.065);
 
+        // 1. Crisp Ignition Cut -> Engagement Roar
+        this.engGain.gain.cancelScheduledValues(now);
+        if (isUpshift) {
+          this.engGain.gain.setValueAtTime(0.02, now);
+          this.engGain.gain.linearRampToValueAtTime(0.32, now + 0.06);
+        } else {
+          // Downshift auto-blip bark!
+          this.engGain.gain.setValueAtTime(0.34, now);
+          this.engGain.gain.linearRampToValueAtTime(0.22, now + 0.09);
+        }
+
+        // 2. Pneumatic Gearbox Mechanical Thump Transient (gives physical bass punch to every gear shift!)
+        const thumpOsc = this.ctx.createOscillator();
+        const thumpG = this.ctx.createGain();
+        thumpOsc.type = 'sine';
+        thumpOsc.frequency.setValueAtTime(isUpshift ? 135 : 165, now);
+        thumpOsc.frequency.exponentialRampToValueAtTime(46, now + 0.085);
+        thumpG.gain.setValueAtTime(0.36, now);
+        thumpG.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        thumpOsc.connect(thumpG);
+        thumpG.connect(this.master);
+        thumpOsc.start(now);
+        thumpOsc.stop(now + 0.095);
+
+        // 3. Exhaust Backfire Crack / Pop
         const popSrc = this.ctx.createBufferSource();
         popSrc.buffer = this.noiseBuf;
         const popFlt = this.ctx.createBiquadFilter();
         popFlt.type = 'bandpass';
-        popFlt.frequency.value = isUpshift ? 260 : 380;
-        popFlt.Q.value = 1.8;
+        popFlt.frequency.value = isUpshift ? 310 : 460;
+        popFlt.Q.value = 1.6;
         const popG = this.ctx.createGain();
-        popG.gain.setValueAtTime(0.26, now);
-        popG.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        popG.gain.setValueAtTime(0.32, now);
+        popG.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
         popSrc.connect(popFlt);
         popFlt.connect(popG);
         popG.connect(this.master);
         popSrc.start(now);
-        popSrc.stop(now + 0.08);
+        popSrc.stop(now + 0.09);
       }
 
       update(player, throttle, isWet, paused) {
@@ -4430,6 +4901,7 @@
         const now = this.ctx.currentTime;
         if (paused || this.muted) {
           this.engGain.gain.setTargetAtTime(0, now, 0.06);
+          this.turboGain.gain.setTargetAtTime(0, now, 0.06);
           this.wind.gn.gain.setTargetAtTime(0, now, 0.06);
           this.tire.gn.gain.setTargetAtTime(0, now, 0.06);
           this.spray.gn.gain.setTargetAtTime(0, now, 0.06);
@@ -4437,37 +4909,37 @@
           return;
         }
 
-        // F1 Firing frequency: 3 cylinders per rev -> RPM / 60 * 3
-        const baseFreq = (player.rpm / 60) * 1.5; // ~100 Hz idle -> ~335 Hz at 13,400 RPM scream!
-        this.osc1.frequency.setTargetAtTime(baseFreq, now, 0.02);
-        this.osc2.frequency.setTargetAtTime(baseFreq * 2.0, now, 0.02);
-        this.osc3.frequency.setTargetAtTime(baseFreq * 3.01, now, 0.02);
+        const rpmNorm = THREE.MathUtils.clamp((player.rpm - 4400) / 9100, 0, 1);
+        const baseFreq = (player.rpm / 60) * 1.55;
+        this.osc1.frequency.setTargetAtTime(baseFreq, now, 0.016);
+        this.osc2.frequency.setTargetAtTime(baseFreq * 2.0, now, 0.016);
+        this.osc3.frequency.setTargetAtTime(baseFreq * 3.01, now, 0.016);
 
-        const cutoff = 550 + (player.rpm / 13500) * 3200 + throttle * 1400;
-        this.engFilter.frequency.setTargetAtTime(cutoff, now, 0.03);
-        const engVol = 0.14 + throttle * 0.13 + (player.rpm / 13500) * 0.09;
+        const cutoff = 620 + rpmNorm * 3600 + throttle * 1500;
+        this.engFilter.frequency.setTargetAtTime(cutoff, now, 0.025);
+        const engVol = 0.14 + throttle * 0.14 + rpmNorm * 0.11;
         if (player.shiftCutTimer <= 0) {
-          this.engGain.gain.setTargetAtTime(engVol, now, 0.035);
+          this.engGain.gain.setTargetAtTime(engVol, now, 0.03);
         }
 
-        const spdNorm = THREE.MathUtils.clamp(player.absSpeed / 88, 0, 1);
-        // Wind rush increases quadratically with speed
-        this.wind.flt.frequency.setTargetAtTime(360 + spdNorm * 950, now, 0.05);
-        this.wind.gn.gain.setTargetAtTime(spdNorm * spdNorm * 0.24, now, 0.05);
+        // MGU-H / Turbocharger rising turbine scream
+        this.turboOsc.frequency.setTargetAtTime(1650 + rpmNorm * 3900, now, 0.03);
+        this.turboGain.gain.setTargetAtTime((0.012 + throttle * 0.036) * Math.pow(rpmNorm, 1.3), now, 0.04);
 
-        // Tire slip squeal (reduced pitch/volume in wet)
-        const squeal = (!player.onOffTrack && player.absSpeed > 7 && player.slipRatio > 0.34)
-          ? Math.min(1, (player.slipRatio - 0.34) * 1.6) * (isWet ? 0.35 : 0.85)
+        const spdNorm = THREE.MathUtils.clamp(player.absSpeed / 88, 0, 1);
+        this.wind.flt.frequency.setTargetAtTime(360 + spdNorm * 1050, now, 0.05);
+        this.wind.gn.gain.setTargetAtTime(spdNorm * spdNorm * 0.25, now, 0.05);
+
+        const squeal = (!player.onOffTrack && player.absSpeed > 7 && player.slipRatio > 0.36)
+          ? Math.min(1, (player.slipRatio - 0.36) * 1.5) * (isWet ? 0.35 : 0.80)
           : 0;
         this.tire.flt.frequency.setTargetAtTime(1450 + squeal * 520, now, 0.04);
-        this.tire.gn.gain.setTargetAtTime(squeal * 0.16, now, 0.04);
+        this.tire.gn.gain.setTargetAtTime(squeal * 0.15, now, 0.04);
 
-        // Serrated kerb thump rumble
         const kerbActive = player.onKerb && player.absSpeed > 4;
         this.kerbOsc.frequency.setTargetAtTime(28 + (player.absSpeed / 3.2), now, 0.02);
         this.kerbGain.gain.setTargetAtTime(kerbActive ? Math.min(0.28, 0.08 + spdNorm * 0.24) : 0, now, 0.025);
 
-        // Wet water spray hiss
         const sprayVol = isWet ? Math.pow(spdNorm, 1.4) * 0.22 : 0;
         this.spray.gn.gain.setTargetAtTime(sprayVol, now, 0.06);
       }
@@ -4857,13 +5329,14 @@
       spd: 0.9 + Math.random() * 0.8
     }));
 
-    function drawSpeedLinesOverlay(dt, speedMs) {
+    function drawSpeedLinesOverlay(dt, speedMs, shiftSurgeBoost = 0) {
       if (fxCanvas.width !== window.innerWidth || fxCanvas.height !== window.innerHeight) {
         fxCanvas.width = window.innerWidth;
         fxCanvas.height = window.innerHeight;
       }
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      const intensity = THREE.MathUtils.clamp((speedMs - 52) / 38, 0, 1); // Kicks in smoothly above ~187 km/h
+      const baseInt = THREE.MathUtils.clamp((speedMs - 34) / 48, 0, 1); // Builds progressively above ~122 km/h
+      const intensity = THREE.MathUtils.clamp(baseInt + shiftSurgeBoost * 0.28, 0, 1);
       if (intensity <= 0.01) return;
 
       const cx = fxCanvas.width * 0.5;
@@ -4873,16 +5346,16 @@
       fxCtx.save();
       fxCtx.lineCap = 'round';
       for (const sl of speedLines) {
-        sl.r += sl.spd * (1.2 + intensity * 1.8) * dt;
+        sl.r += sl.spd * (1.25 + intensity * 2.1) * dt;
         if (sl.r > 1.08) {
-          sl.r = 0.38 + Math.random() * 0.18;
+          sl.r = 0.36 + Math.random() * 0.18;
           sl.ang = Math.random() * Math.PI * 2;
         }
         const r0 = sl.r * maxR;
-        const r1 = (sl.r + sl.len * (0.5 + intensity)) * maxR;
+        const r1 = (sl.r + sl.len * (0.55 + intensity * 1.15)) * maxR;
         const ca = Math.cos(sl.ang), sa = Math.sin(sl.ang);
-        fxCtx.strokeStyle = `rgba(240, 246, 255, ${(intensity * 0.22 * sl.r).toFixed(3)})`;
-        fxCtx.lineWidth = 1.2 + intensity * 1.1;
+        fxCtx.strokeStyle = `rgba(240, 246, 255, ${(intensity * 0.24 * sl.r).toFixed(3)})`;
+        fxCtx.lineWidth = 1.2 + intensity * 1.25;
         fxCtx.beginPath();
         fxCtx.moveTo(cx + ca * r0, cy + sa * r0);
         fxCtx.lineTo(cx + ca * r1, cy + sa * r1);
@@ -5193,21 +5666,299 @@
       return `${mins}:${rem < 10 ? '0' : ''}${rem.toFixed(2)}`;
     }
 
-    // DOM HUD cache
+    // DOM HUD cache & Realistic Bottom-Right Motorsport Chrono-Tachometer
+    const elSpeedoPod = document.getElementById('speedo-pod');
+    const speedoCanvas = document.getElementById('speedo-canvas');
+    const speedoCtx = speedoCanvas.getContext('2d');
     const elSpeed = document.getElementById('hud-speed');
     const elGear = document.getElementById('hud-gear');
+    const elShiftArrow = document.getElementById('hud-shift-arrow');
+    const elRpmText = document.getElementById('hud-rpm-text');
+    const elErsPill = document.getElementById('hud-ers-pill');
     const elPos = document.getElementById('hud-pos');
     const elLapNum = document.getElementById('hud-lap-num');
     const elLapTime = document.getElementById('hud-lap-time');
     const elBestTime = document.getElementById('hud-best-time');
     const elFps = document.getElementById('hud-fps');
 
-    function updateHUD(fpsVal) {
+    // Pre-bake static 360x360 Motorsport Tachometer Bezel, Carbon Face, 0..14k Ticks & Numerals
+    const SPEEDO_W = 360;
+    const SPEEDO_CX = 180;
+    const SPEEDO_CY = 171;
+    const SPEEDO_START = (138 * Math.PI) / 180;
+    const SPEEDO_END = (402 * Math.PI) / 180;
+    const SPEEDO_SWEEP = SPEEDO_END - SPEEDO_START;
+    const SPEEDO_MAX_RPM = 14000;
+
+    const speedoStaticCanvas = makeCanvas(SPEEDO_W, SPEEDO_W);
+    (function buildStaticSpeedoDial() {
+      const ctx = speedoStaticCanvas.getContext('2d');
+      const cx = SPEEDO_CX, cy = SPEEDO_CY;
+
+      // 1. Machined Titanium-Carbon Outer Bezel
+      const bezelGrad = ctx.createLinearGradient(20, 18, 340, 340);
+      bezelGrad.addColorStop(0, '#475569');
+      bezelGrad.addColorStop(0.35, '#1e293b');
+      bezelGrad.addColorStop(0.7, '#0f172a');
+      bezelGrad.addColorStop(1, '#334155');
+      ctx.beginPath();
+      ctx.arc(cx, cy, 164, 0, Math.PI * 2);
+      ctx.fillStyle = bezelGrad;
+      ctx.fill();
+
+      // Inner bevel lip
+      ctx.beginPath();
+      ctx.arc(cx, cy, 152, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // 2. Deep Matte Carbon-Black Dial Face
+      const faceGrad = ctx.createRadialGradient(cx - 28, cy - 34, 18, cx, cy, 154);
+      faceGrad.addColorStop(0, '#161d2b');
+      faceGrad.addColorStop(0.62, '#0b0f17');
+      faceGrad.addColorStop(1, '#06080d');
+      ctx.beginPath();
+      ctx.arc(cx, cy, 151, 0, Math.PI * 2);
+      ctx.fillStyle = faceGrad;
+      ctx.fill();
+
+      // Subtle carbon micro-ring & lower digital window divider
+      ctx.beginPath();
+      ctx.arc(cx, cy, 118, SPEEDO_START, SPEEDO_END);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Dim background channels for outer Brake (left) & Throttle (right) pressure arcs
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 158, (145 * Math.PI) / 180, (211 * Math.PI) / 180);
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.16)';
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 158, (395 * Math.PI) / 180, (329 * Math.PI) / 180, true);
+      ctx.strokeStyle = 'rgba(34, 197, 94, 0.16)';
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+
+      // 3. Dim RPM Arc Track & Redline Warning Band (11,500 -> 14,000 RPM)
+      ctx.beginPath();
+      ctx.arc(cx, cy, 134, SPEEDO_START, SPEEDO_END);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+      ctx.lineWidth = 11;
+      ctx.lineCap = 'butt';
+      ctx.stroke();
+
+      const redStart = SPEEDO_START + (11500 / SPEEDO_MAX_RPM) * SPEEDO_SWEEP;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 134, redStart, SPEEDO_END);
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.25)';
+      ctx.lineWidth = 11;
+      ctx.stroke();
+
+      // 4. Precision Radial Ticks (56 subdivisions = every 250 RPM) & 0..14 Numerals
+      ctx.font = '800 14.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let step = 0; step <= 56; step++) {
+        const frac = step / 56;
+        const ang = SPEEDO_START + frac * SPEEDO_SWEEP;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const isMajor = (step % 4 === 0);
+        const isHalf = (!isMajor && step % 2 === 0);
+        const kVal = step / 4;
+        const isRed = kVal >= 11.0;
+
+        const rOuter = 142;
+        const rInner = isMajor ? 123 : (isHalf ? 129 : 133);
+        ctx.beginPath();
+        ctx.moveTo(cx + ca * rInner, cy + sa * rInner);
+        ctx.lineTo(cx + ca * rOuter, cy + sa * rOuter);
+        ctx.strokeStyle = isMajor
+          ? (isRed ? '#fb7185' : '#f8fafc')
+          : (isHalf ? (isRed ? 'rgba(251,113,133,0.65)' : 'rgba(226,232,240,0.58)') : 'rgba(148,163,184,0.34)');
+        ctx.lineWidth = isMajor ? 2.7 : (isHalf ? 1.5 : 1.0);
+        ctx.stroke();
+
+        if (isMajor) {
+          const rNum = 105;
+          ctx.fillStyle = isRed ? '#fb7185' : '#e2e8f0';
+          ctx.fillText(String(kVal), cx + ca * rNum, cy + sa * rNum);
+        }
+      }
+
+      // Micro dial title
+      ctx.font = '800 9.5px "Inter", sans-serif';
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.58)';
+      ctx.fillText('RPM ×1000', cx, cy - 61);
+    })();
+
+    const gaugeState = {
+      needleRpm: 4500,
+      needleVel: 0,
+      prevGear: 0
+    };
+
+    function drawSpeedometerGauge(dt) {
+      // Spring-damped physical tachometer needle with crisp downward recoil on upshifts!
+      const targetRpm = THREE.MathUtils.clamp(player.rpm, 0, SPEEDO_MAX_RPM);
+      if (player.gear !== gaugeState.prevGear) {
+        if (player.gear > gaugeState.prevGear && gaugeState.prevGear > 0) {
+          gaugeState.needleVel = -26000; // crisp mechanical needle drop kick on upshift
+        } else if (player.gear < gaugeState.prevGear && player.gear > 0) {
+          gaugeState.needleVel = 16000;  // throttle-blip upward snap on downshift
+        }
+        gaugeState.prevGear = player.gear;
+      }
+
+      const springK = 360;
+      const damping = 27;
+      const accel = (targetRpm - gaugeState.needleRpm) * springK - gaugeState.needleVel * damping;
+      gaugeState.needleVel += accel * dt;
+      gaugeState.needleRpm = THREE.MathUtils.clamp(gaugeState.needleRpm + gaugeState.needleVel * dt, 0, SPEEDO_MAX_RPM);
+
+      const cx = SPEEDO_CX, cy = SPEEDO_CY;
+      speedoCtx.clearRect(0, 0, SPEEDO_W, SPEEDO_W);
+      speedoCtx.drawImage(speedoStaticCanvas, 0, 0);
+
+      const rpmFrac = THREE.MathUtils.clamp(gaugeState.needleRpm / SPEEDO_MAX_RPM, 0, 1);
+      const needleAng = SPEEDO_START + rpmFrac * SPEEDO_SWEEP;
+      const redlineBlink = player.rpm > 13050 && (Math.floor(performance.now() / 55) % 2 === 0);
+
+      // 1. Gear-Shift & Redline Outer Bezel Flash Halo
+      if (player.shiftFlashTimer > 0 || redlineBlink) {
+        const flashAlpha = redlineBlink
+          ? 0.65
+          : THREE.MathUtils.clamp(player.shiftFlashTimer / 0.28, 0, 1) * 0.78;
+        const flashColor = (player.lastShiftDir < 0 && !redlineBlink)
+          ? `rgba(251, 113, 133, ${flashAlpha.toFixed(3)})`
+          : `rgba(56, 189, 248, ${flashAlpha.toFixed(3)})`;
+        speedoCtx.beginPath();
+        speedoCtx.arc(cx, cy, 151, 0, Math.PI * 2);
+        speedoCtx.strokeStyle = flashColor;
+        speedoCtx.lineWidth = 5;
+        speedoCtx.stroke();
+      }
+
+      // 2. Outer Curved Live Pedal Telemetry Bars (Left = Brake Crimson, Right = Throttle Emerald)
+      if (player.brakeNow > 0.01) {
+        const bStart = (145 * Math.PI) / 180;
+        const bEnd = bStart + THREE.MathUtils.clamp(player.brakeNow, 0, 1) * ((66 * Math.PI) / 180);
+        speedoCtx.beginPath();
+        speedoCtx.arc(cx, cy, 158, bStart, bEnd);
+        speedoCtx.strokeStyle = '#ef4444';
+        speedoCtx.lineWidth = 5;
+        speedoCtx.lineCap = 'round';
+        speedoCtx.stroke();
+      }
+      if (player.throttleNow > 0.01) {
+        const tStart = (395 * Math.PI) / 180;
+        const tEnd = tStart - THREE.MathUtils.clamp(player.throttleNow, 0, 1) * ((66 * Math.PI) / 180);
+        speedoCtx.beginPath();
+        speedoCtx.arc(cx, cy, 158, tStart, tEnd, true);
+        speedoCtx.strokeStyle = '#22c55e';
+        speedoCtx.lineWidth = 5;
+        speedoCtx.lineCap = 'round';
+        speedoCtx.stroke();
+      }
+
+      // 3. Illuminated Progressive RPM Plasma Arc
+      if (rpmFrac > 0.008) {
+        let arcCol = '#22c55e';
+        if (redlineBlink) arcCol = '#38bdf8';
+        else if (gaugeState.needleRpm > 11400) arcCol = '#ef4444';
+        else if (gaugeState.needleRpm > 8600) arcCol = '#f59e0b';
+
+        speedoCtx.save();
+        speedoCtx.beginPath();
+        speedoCtx.arc(cx, cy, 134, SPEEDO_START, needleAng);
+        speedoCtx.strokeStyle = arcCol;
+        speedoCtx.lineWidth = 10;
+        speedoCtx.lineCap = 'butt';
+        speedoCtx.globalAlpha = 0.86;
+        speedoCtx.shadowColor = arcCol;
+        speedoCtx.shadowBlur = 12;
+        speedoCtx.stroke();
+        speedoCtx.restore();
+      }
+
+      // 4. Tapered Glowing Physical Tachometer Needle (emerges from central hub r=43 out to r=141)
+      speedoCtx.save();
+      speedoCtx.translate(cx, cy);
+      speedoCtx.rotate(needleAng);
+      speedoCtx.shadowColor = redlineBlink ? '#38bdf8' : '#ff2a1f';
+      speedoCtx.shadowBlur = 13;
+      speedoCtx.fillStyle = redlineBlink ? '#7dd3fc' : '#ff3b30';
+      speedoCtx.beginPath();
+      speedoCtx.moveTo(41, -3.4);
+      speedoCtx.lineTo(141, -1.1);
+      speedoCtx.lineTo(141, 1.1);
+      speedoCtx.lineTo(41, 3.4);
+      speedoCtx.closePath();
+      speedoCtx.fill();
+
+      // Fine bright needle spine
+      speedoCtx.shadowBlur = 0;
+      speedoCtx.fillStyle = '#fff1f2';
+      speedoCtx.fillRect(46, -0.65, 90, 1.3);
+      speedoCtx.restore();
+
+      // 5. Central Machined Carbon-Glass Gear Hub Cap
+      speedoCtx.beginPath();
+      speedoCtx.arc(cx, cy, 43, 0, Math.PI * 2);
+      speedoCtx.fillStyle = '#0b0f18';
+      speedoCtx.fill();
+      speedoCtx.lineWidth = 2.6;
+      if (player.shiftFlashTimer > 0) {
+        speedoCtx.strokeStyle = player.lastShiftDir >= 0 ? '#38bdf8' : '#fb7185';
+      } else if (redlineBlink) {
+        speedoCtx.strokeStyle = '#38bdf8';
+      } else {
+        speedoCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
+      }
+      speedoCtx.stroke();
+
+      // 6. Subtle Curved Automotive Instrument Glass Highlight
+      speedoCtx.beginPath();
+      speedoCtx.arc(cx, cy, 145, (198 * Math.PI) / 180, (285 * Math.PI) / 180);
+      speedoCtx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
+      speedoCtx.lineWidth = 8;
+      speedoCtx.lineCap = 'round';
+      speedoCtx.stroke();
+    }
+
+    function updateHUD(fpsVal, dt) {
       const kmh = Math.round(Math.abs(player.speed) * 3.6);
       elSpeed.textContent = kmh;
       elGear.textContent = player.gear === 0 ? 'N' : (player.speed < -0.8 ? 'R' : player.gear);
+      elRpmText.textContent = `${Math.round(player.rpm)} RPM`;
 
-      // F1 15-LED Shift Bar (4,500 -> 13,300 RPM)
+      // Animated Gear-Shift Pop & Shift Direction Indicator on Bottom-Right Speedometer Pod
+      const shiftingUp = player.shiftFlashTimer > 0.04 && player.lastShiftDir > 0;
+      const shiftingDown = player.shiftFlashTimer > 0.04 && player.lastShiftDir < 0;
+      elSpeedoPod.classList.toggle('shift-up-pop', shiftingUp);
+      elSpeedoPod.classList.toggle('shift-down-pop', shiftingDown);
+      if (shiftingUp) {
+        elShiftArrow.textContent = '▲';
+        elShiftArrow.className = 'up';
+      } else if (shiftingDown) {
+        elShiftArrow.textContent = '▼';
+        elShiftArrow.className = 'down';
+      } else {
+        elShiftArrow.className = '';
+      }
+
+      if (elErsPill) {
+        elErsPill.textContent = player.shiftSurgeTimer > 0
+          ? 'VİTES TORK +'
+          : (player.throttleNow > 0.7 ? 'ERS GÜÇ AKTİF' : 'ERS HİBRİT');
+      }
+
+      // F1 15-LED Shift Bar (4,800 -> 13,200 RPM)
       const rpmFrac = THREE.MathUtils.clamp((player.rpm - 4800) / 8400, 0, 1);
       const activeCount = Math.round(rpmFrac * 15);
       const blinkRedline = player.rpm > 13050 && (Math.floor(performance.now() / 55) % 2 === 0);
@@ -5221,6 +5972,8 @@
           led.className = 'rpm-led';
         }
       }
+
+      drawSpeedometerGauge(dt);
 
       // Compute Live Race Position (1..6)
       let rank = 1;
@@ -5303,7 +6056,7 @@
         raceCam.update(dt, player, state.cameraMode);
         vfx.update(dt, camera.position, state.isWet, prof.particleScale);
         audio.update(player, input.throttle, state.isWet, false);
-        drawSpeedLinesOverlay(dt, player.absSpeed);
+        drawSpeedLinesOverlay(dt, player.absSpeed, player.shiftSurgeTimer > 0 ? 1 : 0);
       } else {
         // Subtle idle showcase orbit around the F1 car while in Menu before race start!
         if (state.racePhase === 'prestart') {
@@ -5324,9 +6077,10 @@
       sunLight.target.position.copy(player.pos);
       sunLight.target.updateMatrixWorld();
 
-      // Update Post-Processing Uniforms (Sun Lens Flare Screen Projection & Radial Speed Blur)
+      // Update Post-Processing Uniforms (Sun Lens Flare Screen Projection & Progressive Radial Speed Blur)
       if (prof.useComposer && cinePass) {
-        const speedNorm = THREE.MathUtils.clamp((player.absSpeed - 30) / 62, 0, 1);
+        const shiftBlurKick = player.shiftSurgeTimer > 0 ? 0.16 : 0;
+        const speedNorm = THREE.MathUtils.clamp((player.absSpeed - 20) / 64 + shiftBlurKick, 0, 1.08);
         cinePass.uniforms.uSpeedBlur.value = state.paused ? 0 : speedNorm;
         cinePass.uniforms.uTime.value = now * 0.001;
 
@@ -5347,7 +6101,7 @@
         renderer.render(scene, camera);
       }
 
-      updateHUD(displayedFps);
+      updateHUD(displayedFps, dt);
       drawMiniMap();
     }
 
